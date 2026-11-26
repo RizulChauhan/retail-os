@@ -884,8 +884,22 @@ Date: 21-Nov-2026 | Bill No: S-1042
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({item_name: itemName, quantity: 1.0})
         });
-        loadDashboardData();
-        loadInventoryCatalog();
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function deleteCatalogItem(itemName) {
+      try {
+        await fetch('/api/inventory/delete', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({item_name: itemName, quantity: 0})
+        });
+        await loadDashboardData();
+        await loadInventoryCatalog();
       } catch (err) {
         console.error(err);
       }
@@ -900,7 +914,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
       khattaState = await khRes.json();
 
       document.getElementById('kpi-skus').innerText = `${inventoryState.length}`;
-      const lowItems = inventoryState.filter(i => i.current_stock <= i.reorder_threshold);
+      const lowItems = inventoryState.filter(i => i.current_stock > 0 && i.current_stock <= i.reorder_threshold);
       document.getElementById('kpi-low-stock').innerText = `${lowItems.length} Items`;
 
       const totalDue = khattaState.reduce((sum, c) => sum + c.balance_due, 0);
@@ -908,19 +922,23 @@ Date: 21-Nov-2026 | Bill No: S-1042
 
       const lowTbody = document.getElementById('overview-low-tbody');
       lowTbody.innerHTML = '';
-      lowItems.forEach(i => {
-        const row = document.createElement('tr');
-        row.innerHTML = `
-          <td class="py-2.5 pr-2 font-semibold">${escapeHtml(i.item_name)}</td>
-          <td class="py-2.5 pr-2 font-mono font-bold whitespace-nowrap" style="color: var(--danger-text);">${i.current_stock} ${escapeHtml(i.unit)}</td>
-          <td class="py-2.5 pr-2 font-mono font-medium whitespace-nowrap">₹${i.unit_price}</td>
-          <td class="py-2.5 text-right whitespace-nowrap">
-            <button class="btn-cta px-2.5 py-1 rounded-lg text-[11px] shadow-sm">Sell 1</button>
-          </td>
-        `;
-        row.querySelector('button').addEventListener('click', () => quickSellItem(i.item_name));
-        lowTbody.appendChild(row);
-      });
+      if (!lowItems.length) {
+        lowTbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs" style="color: var(--text-muted);">No active low-stock items remaining.</td></tr>`;
+      } else {
+        lowItems.forEach(i => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="py-2.5 pr-2 font-semibold">${escapeHtml(i.item_name)}</td>
+            <td class="py-2.5 pr-2 font-mono font-bold whitespace-nowrap" style="color: var(--danger-text);">${i.current_stock} ${escapeHtml(i.unit)}</td>
+            <td class="py-2.5 pr-2 font-mono font-medium whitespace-nowrap">₹${i.unit_price}</td>
+            <td class="py-2.5 text-right whitespace-nowrap">
+              <button class="btn-cta px-2.5 py-1 rounded-lg text-[11px] shadow-sm">Sell 1</button>
+            </td>
+          `;
+          row.querySelector('button').addEventListener('click', () => quickSellItem(i.item_name));
+          lowTbody.appendChild(row);
+        });
+      }
 
       const khTbody = document.getElementById('overview-khatta-tbody');
       khTbody.innerHTML = '';
@@ -1041,24 +1059,31 @@ Date: 21-Nov-2026 | Bill No: S-1042
       const tbody = document.getElementById('inventory-full-tbody');
       tbody.innerHTML = '';
       items.forEach(i => {
-        const isLow = i.current_stock <= i.reorder_threshold;
-        const badge = isLow
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--danger-bg); color: var(--danger-text);">LOW STOCK</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--ok-bg); color: var(--ok-text);">HEALTHY</span>`;
+        const isOut = i.current_stock <= 0;
+        const isLow = i.current_stock > 0 && i.current_stock <= i.reorder_threshold;
+        const badge = isOut
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--bg-sub); color: var(--text-muted); border: 1px solid var(--border-card);">OUT OF STOCK</span>`
+          : isLow
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--danger-bg); color: var(--danger-text);">LOW STOCK</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--ok-bg); color: var(--ok-text);">HEALTHY</span>`;
 
         const row = document.createElement('tr');
         row.innerHTML = `
           <td class="py-3 font-semibold">${escapeHtml(i.item_name)}</td>
           <td class="py-3" style="color: var(--text-muted);">${escapeHtml(i.category)}</td>
-          <td class="py-3 font-mono font-bold" style="color: ${isLow ? 'var(--danger-text)' : 'var(--text-main)'};">${i.current_stock} ${escapeHtml(i.unit)}</td>
+          <td class="py-3 font-mono font-bold" style="color: ${(isLow || isOut) ? 'var(--danger-text)' : 'var(--text-main)'};">${i.current_stock} ${escapeHtml(i.unit)}</td>
           <td class="py-3 font-mono" style="color: var(--text-muted);">${i.reorder_threshold} ${escapeHtml(i.unit)}</td>
           <td class="py-3 font-mono font-bold">₹${i.unit_price}</td>
           <td class="py-3">${badge}</td>
-          <td class="py-3 text-right">
-            <button class="btn-cta px-2.5 py-1 rounded-lg text-[11px]">Sell 1</button>
+          <td class="py-3 text-right whitespace-nowrap">
+            <div class="inline-flex items-center space-x-1.5">
+              <button data-sell-btn class="btn-cta px-2.5 py-1 rounded-lg text-[11px] ${isOut ? 'opacity-40 cursor-not-allowed' : ''}" ${isOut ? 'disabled' : ''}>Sell 1</button>
+              <button data-del-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Remove</button>
+            </div>
           </td>
         `;
-        row.querySelector('button').addEventListener('click', () => quickSellItem(i.item_name));
+        if (!isOut) row.querySelector('[data-sell-btn]').addEventListener('click', () => quickSellItem(i.item_name));
+        row.querySelector('[data-del-btn]').addEventListener('click', () => deleteCatalogItem(i.item_name));
         tbody.appendChild(row);
       });
     }

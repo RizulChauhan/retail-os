@@ -16,7 +16,7 @@ sys.path.append(PARENT_DIR)
 from core.database import (
     init_db, get_all_inventory, get_all_khatta, 
     get_all_evaluations, add_evaluation, update_inventory_stock, add_or_update_item,
-    update_item_details, record_khatta_payment, add_khatta_entry
+    update_item_details, delete_inventory_item, record_khatta_payment, add_khatta_entry
 )
 
 init_db()
@@ -134,6 +134,11 @@ async def restock_item(req: SellRequest):
 async def update_item(req: ItemUpdateRequest):
     update_item_details(req.item_name, req.unit_price, req.reorder_threshold)
     return {"status": "success", "message": f"Updated {req.item_name} (₹{req.unit_price:g}, limit {req.reorder_threshold:g})"}
+
+@app.post("/api/inventory/delete")
+async def remove_item(req: SellRequest):
+    deleted = delete_inventory_item(req.item_name)
+    return {"status": "success", "deleted": deleted, "message": f"Removed {req.item_name} from catalog"}
 
 @app.get("/api/khatta")
 async def fetch_khatta():

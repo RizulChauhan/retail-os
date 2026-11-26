@@ -177,6 +177,15 @@ def update_item_details(item_name, unit_price, reorder_threshold):
     conn.commit()
     conn.close()
 
+def delete_inventory_item(item_name):
+    conn = get_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM inventory WHERE item_name = ?", (item_name,))
+    deleted = cursor.rowcount
+    conn.commit()
+    conn.close()
+    return deleted
+
 def record_khatta_payment(customer_name, amount_paid):
     conn = get_connection()
     cursor = conn.cursor()
