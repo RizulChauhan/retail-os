@@ -1,0 +1,59 @@
+{
+  "model": "Qwen 3.5 2B Q4_K_M",
+  "runtime": "llama.cpp on Qualcomm Snapdragon Oryon ARM64",
+  "pass_rate_pct": 80.0,
+  "avg_latency_ms": 1330.3600000000001,
+  "avg_tps": 37.52,
+  "test_cases": [
+    {
+      "id": 1,
+      "category": "Greeting Handling",
+      "query": "Hello",
+      "output": "Hello! We have 6 packs of Amul Butter and 48 packets of Maggi Noodles in stock. Please let me know if you need any help with your shopping.",
+      "latency_ms": 3107.9,
+      "tps": 37.2,
+      "tokens": 37,
+      "passed": false
+    },
+    {
+      "id": 2,
+      "category": "Item Stock Lookup",
+      "query": "How much Amul Butter is left in the store?",
+      "output": "There are 6 packs of Amul Butter left in the store, and they are currently marked as low stock.",
+      "latency_ms": 819.7,
+      "tps": 38.2,
+      "tokens": 24,
+      "passed": true
+    },
+    {
+      "id": 3,
+      "category": "Bilingual Hinglish Stock Query",
+      "query": "Maggi ka stock kitna hai dukaan me?",
+      "output": "Maggi Noodles ka stock 48 packets hai, jo ek healthy option hai.",
+      "latency_ms": 687.1,
+      "tps": 38.5,
+      "tokens": 19,
+      "passed": true
+    },
+    {
+      "id": 4,
+      "category": "Customer Debt (Khatta) Query",
+      "query": "Ramesh ka kitna udhar baaki hai?",
+      "output": "Ramesh Verma ka Rs 850.00 ka credit due hai, jo abhi pending hai.",
+      "latency_ms": 876.7,
+      "tps": 37.0,
+      "tokens": 26,
+      "passed": true
+    },
+    {
+      "id": 5,
+      "category": "Reorder & Low Stock Reasoning",
+      "query": "Which products need urgent reordering from the distributor?",
+      "output": "Fortune Sunflower Oil and Amul Butter are the products that need urgent reordering due to low stock levels. Please contact the distributor immediately to place orders for these items.",
+      "latency_ms": 1160.4,
+      "tps": 36.7,
+      "tokens": 36,
+      "passed": true
+    }
+  ]
+}

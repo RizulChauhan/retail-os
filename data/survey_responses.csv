@@ -1,0 +1,19 @@
+respondent_id,business_name,category,location,digitization_level,ai_awareness,current_ai_usage,daily_pain_point,hours_lost_daily,pain_severity,primary_barrier,willingness_to_adopt,preferred_input_mode
+1,Jai Maa Chintpurni Karyana Store,Kirana / Grocery,"Law Gate Rd, Phagwara Sharki",Notebook & Cash,Heard only,Never,Stock & Billing,2.5,4,Too technical,Yes,Bill Photo
+2,Deepak Kirana Store,Kirana / Grocery,"Law Gate Rd, Guru Hargobind Nagar",Notebook & UPI,Heard only,Never,Stock & Billing,3.0,5,Too technical,Yes,Hindi Voice
+3,My Basket,Grocery,Law Gate Rd,Basic POS,Yes - tried it,Used ChatGPT once,Stock & Billing,2.0,4,High cost,Yes,Simple Form
+4,Balaji Stores,General Store,"Law Gate, Phagwara Sharki",Notebook & UPI,No,Never,Udhar / Credit Book,2.5,4,Language (English),Yes,Punjabi Voice
+5,Santosh General Store,General Store,"Law Gate, Phagwara Sharki",Notebook & Cash,Heard only,Never,Stock & Billing,2.5,4,Too technical,Yes,Bill Photo
+6,Aditya General Store,General Store,"Near Main Gate, Meheru",Notebook & UPI,Heard only,Never,Stock & Billing,2.0,4,Too technical,Yes,Bill Photo
+7,Arora Super Market,Departmental Store,"Law Gate Rd, Guru Hargobind Nagar",POS Software,Yes - tried it,ChatGPT for posts,Stock & Billing,3.5,4,High cost,Yes,Simple Form
+8,Patel General Store,General Store,Back side Law Gate,Notebook & Cash,No,Never,Udhar / Credit Book,2.0,3,Language (English),Yes,Hindi Voice
+9,New Social Point,24-hr Convenience,"Law Gate Back Side, Meheru",Excel & UPI,Yes - tried it,Gemini sometimes,Customer Questions,1.5,3,High cost,Yes,Simple Form
+10,Social Trends,General Store,"Law Gate Rd, Guru Hargobind Nagar",Notebook & UPI,Heard only,Never,Stock & Billing,2.5,4,Too technical,Yes,Bill Photo
+11,3 Star General & Dairy Store,Dairy & Grocery,"Simar Enclave, Law Gate Rd",Notebook & UPI,No,Never,Udhar / Credit Book,2.0,4,Language (English),Yes,Punjabi Voice
+12,Anmol Confectionery,Snacks & Bakery,"Law Gate Rd, Phagwara Sharki",Notebook & Cash,No,Never,Stock & Billing,2.0,3,Too technical,Maybe,Bill Photo
+13,Universal Medicos Medicines,Medical Store,"Law Gate Rd, Meheru",Tally / POS,Heard only,Never,Stock & Billing,3.0,4,Privacy / data fear,Maybe,Simple Form
+14,Pranav Medical,Medical Store,Law Gate Rd (Near Royal PG),Basic POS,Heard only,Never,Stock & Billing,2.5,4,Privacy / data fear,Maybe,Simple Form
+15,Amfore Bakers,Bakery & Cakes,Law Gate / Green Valley,WhatsApp & UPI,Yes - tried it,ChatGPT for messages,Customer Questions,1.5,3,Too technical,Yes,Simple Form
+16,The Guru Mobile Hub,Mobile & Repair,"Cheema House, Law Gate Rd",WhatsApp & UPI,Yes - tried it,ChatGPT for replies,Customer Questions,2.0,3,High cost,Yes,Simple Form
+17,Kamal Electronics,Electronics,"Maheru Rd, Onkar Nagar",Excel & Billing App,Heard only,Never,Customer Questions,2.0,3,High cost,Yes,Simple Form
+18,PrintSaathi,Printing & Stationery,"UniMall, Block 15A (LPU)",Excel & UPI,Yes - tried it,ChatGPT occasionally,Customer Questions,1.5,3,High cost,Yes,Simple Form
