@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="whitecoral">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailOS &mdash; Store Operating System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =====================================================================
+       60 / 30 / 10 COLOR SYSTEM (Strictly from Reel Palettes)
+       60% Main Surface | 30% Secondary Surface/Ink | 10% CTA Accent ONLY
+       ===================================================================== */
+
+    /* 1. Startup: Midnight Black (#0B0B0C) + Pure White (#FFFFFF) + 10% Lime (#C6F432) */
+    [data-palette="startup"] {
+      --bg-main: #0B0B0C;
+      --bg-chrome: #121215;
+      --bg-card: #16161A;
+      --bg-sub: #1E1E24;
+      --border-card: #2C2C35;
+      --border-row: #282830;
+      --text-main: #FFFFFF;
+      --text-secondary: #D4D4D8;
+      --text-muted: #9CA3AF;
+      --text-on-chrome: #FFFFFF;
+      --text-on-chrome-muted: #9CA3AF;
+      --accent: #C6F432;
+      --accent-hover: #B5E61D;
+      --accent-ink: #0B0B0C;
+      --accent-soft: rgba(198, 244, 50, 0.14);
+      --nav-active-bg: #1F2217;
+      --nav-active-text: #C6F432;
+      --nav-active-border: rgba(198, 244, 50, 0.45);
+      --danger-text: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --ok-text: #4ADE80;
+      --ok-bg: rgba(74, 222, 128, 0.14);
+    }
+
+    /* 2. Classy: Navy (#14213D) + Cream (#F4EDE0) + 10% Coral (#FF6B5B) */
+    [data-palette="classy"] {
+      --bg-main: #14213D;
+      --bg-chrome: #0F1A30;
+      --bg-card: #F4EDE0;
+      --bg-sub: #EAE0CE;
+      --border-card: #D6CBB7;
+      --border-row: #D9CEBA;
+      --text-main: #14213D;
+      --text-secondary: #243559;
+      --text-muted: #52607A;
+      --text-on-chrome: #F4EDE0;
+      --text-on-chrome-muted: #9DB0D1;
+      --accent: #FF6B5B;
+      --accent-hover: #F25544;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(255, 107, 91, 0.14);
+      --nav-active-bg: #1D2E54;
+      --nav-active-text: #F4EDE0;
+      --nav-active-border: #FF6B5B;
+      --danger-text: #C93B2B;
+      --danger-bg: rgba(255, 107, 91, 0.16);
+      --ok-text: #157347;
+      --ok-bg: rgba(21, 115, 71, 0.14);
+    }
+
+    /* 3. Brand: Forest Green (#1F3D2B) + Sand Beige (#E8DCC4) + 10% Electric Purple (#8B5CF6) */
+    [data-palette="brand"] {
+      --bg-main: #1F3D2B;
+      --bg-chrome: #162D1F;
+      --bg-card: #E8DCC4;
+      --bg-sub: #DDD0B4;
+      --border-card: #C4B79B;
+      --border-row: #CCBF9F;
+      --text-main: #16291D;
+      --text-secondary: #24402E;
+      --text-muted: #4D6355;
+      --text-on-chrome: #E8DCC4;
+      --text-on-chrome-muted: #9AB5A4;
+      --accent: #8B5CF6;
+      --accent-hover: #7C3AED;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(139, 92, 246, 0.15);
+      --nav-active-bg: #264A35;
+      --nav-active-text: #E8DCC4;
+      --nav-active-border: #8B5CF6;
+      --danger-text: #B91C1C;
+      --danger-bg: rgba(185, 28, 28, 0.12);
+      --ok-text: #166534;
+      --ok-bg: rgba(22, 101, 52, 0.13);
+    }
+
+    /* 4. White + Coral (Clean White 60% + Navy Ink 30% + 10% Coral Pink #FF6B5B) */
+    [data-palette="whitecoral"] {
+      --bg-main: #F3F4F6;
+      --bg-chrome: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-sub: #F8FAFC;
+      --border-card: #D1D5DB;
+      --border-row: #E5E7EB;
+      --text-main: #111827;
+      --text-secondary: #374151;
+      --text-muted: #4B5563;
+      --text-on-chrome: #111827;
+      --text-on-chrome-muted: #4B5563;
+      --accent: #D63F31;
+      --accent-hover: #C23527;
+      --accent-ink: #FFFFFF;
+      --accent-soft: rgba(255, 107, 91, 0.12);
+      --nav-active-bg: #FFF1F0;
+      --nav-active-text: #D94334;
+      --nav-active-border: #D63F31;
+      --danger-text: #DC2626;
+      --danger-bg: #FEF2F2;
+      --ok-text: #059669;
+      --ok-bg: #ECFDF5;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .surface-chrome {
+      background-color: var(--bg-chrome);
+      border: 1px solid var(--border-card);
+      color: var(--text-on-chrome);
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .apple-glass {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      color: var(--text-main);
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .apple-nav-link {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-on-chrome-muted);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .apple-nav-link:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-on-chrome);
+    }
+    [data-palette="whitecoral"] .apple-nav-link:hover {
+      background: #F3F4F6;
+      color: #111827;
+    }
+    .apple-nav-link.active {
+      background: var(--nav-active-bg);
+      color: var(--nav-active-text);
+      font-weight: 600;
+      border: 1px solid var(--nav-active-border);
+    }
+
+    /* 10% Accent Button — strictly for buttons you want pressed */
+    .btn-cta {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-cta:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-cta:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-sub);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+    .btn-secondary:hover {
+      opacity: 0.88;
+    }
+
+    .row-divider > tr + tr {
+      border-top: 1px solid var(--border-row);
+    }
+
+    .apple-fade {
+      animation: appleFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes appleFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #floating-copilot-drawer {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #floating-copilot-drawer.closed {
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #floating-copilot-drawer.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+
+    /* Collapsible ChatGPT-style Side Panel */
+    #app-sidebar {
+      width: 256px;
+      transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1), margin 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease, border-width 0.18s ease;
+    }
+    #app-sidebar.sidebar-collapsed {
+      width: 0px !important;
+      margin-left: 0px !important;
+      margin-right: 0px !important;
+      border-width: 0px !important;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    /* Header Collapsed Logo Button (ChatGPT-style: shows RetailOS logo, morphs to sidebar icon on hover) */
+    #header-sidebar-toggle .icon-sidebar-hover {
+      display: none;
+    }
+    #header-sidebar-toggle:hover .icon-retailos-logo {
+      display: none;
+    }
+    #header-sidebar-toggle:hover .icon-sidebar-hover {
+      display: block;
+    }
+
+    /* UI readability fix: larger text for shopkeepers on phones */
+    .text-\[10px\] { font-size: 12px !important; }
+    .text-\[11px\] { font-size: 13px !important; }
+    .text-xs { font-size: 14px !important; line-height: 1.45 !important; }
+
+    /* Phone layout: collapsed sidebar by default, header can wrap */
+    @media (max-width: 768px) {
+      header.surface-chrome { flex-wrap: wrap; height: auto !important; min-height: 4rem; row-gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+    }
+
+    /* Hindi and Gurmukhi fallback fonts so labels render on any browser or OS */
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Nirmala UI', 'Mangal', system-ui, sans-serif !important; }
+  </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+  <!-- Left Sidebar (Collapsible Side Panel) -->
+  <aside id="app-sidebar" class="relative z-20 shrink-0 surface-chrome m-3 mr-0 flex flex-col justify-between select-none overflow-hidden">
+    <div>
+      <!-- Brand Logo + Collapse Toggle (ChatGPT-style top-right of sidebar) -->
+      <div class="h-16 flex items-center justify-between px-4" style="border-bottom: 1px solid var(--border-card);">
+        <div class="flex items-center space-x-3 min-w-0">
+          <div class="w-8 h-8 rounded-xl btn-cta flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <span class="font-bold tracking-tight text-base block truncate" style="color: var(--text-on-chrome);">RetailOS</span>
+            <p class="text-[11px] font-medium truncate" style="color: var(--text-on-chrome-muted);">Store Management</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" id="aside-sidebar-toggle" class="p-1.5 rounded-lg hover:bg-white/10 transition shrink-0" title="Close side panel" aria-label="Close side panel" style="color: var(--text-on-chrome-muted);">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke-width="1.9"/>
+            <line x1="9" y1="4" x2="9" y2="20" stroke-width="1.9"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navigation Section -->
+      <div class="p-3 space-y-1">
+        <div class="px-3 pt-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-on-chrome-muted);">Store Operations</div>
+
+        <button onclick="navigate('dashboard')" id="nav-dashboard" class="apple-nav-link active w-full text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Store Overview<span class="block text-[11px] font-normal" style="opacity:.85">स्टोर · ਸਟੋਰ</span></span>
+        </button>
+
+        <button onclick="navigate('scanner')" id="nav-scanner" class="apple-nav-link w-full text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Scan Invoices<span class="block text-[11px] font-normal" style="opacity:.85">बिल स्कैन · ਬਿੱਲ ਸਕੈਨ</span></span>
+        </button>
+
+        <button onclick="navigate('inventory')" id="nav-inventory" class="apple-nav-link w-full text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <span>Stock Catalog<span class="block text-[11px] font-normal" style="opacity:.85">सामान · ਸਮਾਨ</span></span>
+        </button>
+
+        <button onclick="navigate('khatta')" id="nav-khatta" class="apple-nav-link w-full text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <span>Customer Debt (Udhar)<span class="block text-[11px] font-normal" style="opacity:.85">उधार खाता · ਉਧਾਰ ਖਾਤਾ</span></span>
+        </button>
+
+        <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-on-chrome-muted);">Project Evidence</div>
+
+        <button onclick="navigate('survey')" id="nav-survey" class="apple-nav-link w-full text-left">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>18-Shop Market Survey</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar Bottom Team Credits -->
+    <div class="p-4 m-3 rounded-xl" style="background: var(--bg-sub); border: 1px solid var(--border-card);">
+      <div class="text-[10px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-on-chrome-muted);">Group 22 Team</div>
+      <div class="space-y-1 text-xs font-medium" style="color: var(--text-on-chrome);">
+        <div>Rizul Chauhan</div>
+        <div>Mohak Gupta</div>
+        <div>Lekhyasri Arika</div>
+        <div>Tisha Upadhyay</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Viewport Area -->
+  <div class="relative z-10 flex-1 flex flex-col min-w-0 overflow-hidden">
+
+    <!-- Top Header Bar -->
+    <header class="h-16 surface-chrome m-3 mb-0 px-6 flex items-center justify-between shrink-0 gap-3">
+      <div class="flex items-center space-x-3 min-w-0">
+        <button onclick="toggleSidebar()" id="header-sidebar-toggle" class="hidden pr-2.5 pl-1 py-1 rounded-xl hover:opacity-90 transition shrink-0 cursor-pointer" title="Open side panel" aria-label="Open side panel" style="border: 1px solid var(--border-card); background: var(--bg-sub);">
+          <div class="flex items-center space-x-2">
+            <span class="w-7 h-7 rounded-lg btn-cta flex items-center justify-center shadow-sm shrink-0">
+              <svg class="icon-retailos-logo w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <svg class="icon-sidebar-hover w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/>
+                <line x1="9" y1="4" x2="9" y2="20" stroke-width="2"/>
+              </svg>
+            </span>
+            <span class="text-xs font-bold tracking-tight" style="color: var(--text-main);">RetailOS</span>
+          </div>
+        </button>
+        <div class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: var(--accent);"></div>
+        <div class="min-w-0">
+          <h2 id="page-title" class="text-sm font-bold tracking-tight truncate" style="color: var(--text-on-chrome);">Store Overview</h2>
+          <p class="text-[11px] truncate" style="color: var(--text-on-chrome-muted);">Sharma General Store &bull; LPU Campus (demo shop)</p>
+          <p class="text-[11px] truncate font-semibold" style="color: var(--ok-text);" title="The AI model and all data run on this computer. Nothing is sent to the cloud.">Private: AI and data stay on this device</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2.5 shrink-0">
+        <button onclick="toggleCopilot()" class="btn-secondary flex items-center space-x-2 rounded-xl px-3.5 py-1.5 text-xs">
+          <span class="w-2 h-2 rounded-full" style="background-color: var(--ok-text);"></span>
+          <span>AI Assistant</span>
+        </button>
+        <!-- Primary 10% Button You Want Pressed -->
+        <button onclick="navigate('scanner')" class="btn-cta px-4 py-2 rounded-xl text-xs shadow-sm flex items-center space-x-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v16m8-8H4"/></svg>
+          <span>Scan Delivery Bill</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Workspace -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar p-6 pt-5 pb-24">
+
+      <!-- VIEW 1: Store Overview -->
+      <div id="view-dashboard" class="apple-fade space-y-6">
+
+        <!-- 4 Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="apple-glass p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Total Products</div>
+            <div class="text-3xl font-extrabold mt-2 tracking-tight font-mono" id="kpi-skus">11</div>
+            <div class="text-xs font-medium mt-1.5 flex items-center space-x-1.5" style="color: var(--ok-text);">
+              <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--ok-text);"></span>
+              <span>In Store Stock</span>
+            </div>
+          </div>
+
+          <div class="apple-glass p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Low Stock Alerts</div>
+            <div class="text-3xl font-extrabold mt-2 tracking-tight font-mono" style="color: var(--danger-text);" id="kpi-low-stock">6 Items</div>
+            <div class="text-xs font-medium mt-1.5" style="color: var(--text-muted);">Needs reorder soon</div>
+          </div>
+
+          <div class="apple-glass p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Customer Debt (Udhar)</div>
+            <div class="text-3xl font-extrabold mt-2 tracking-tight font-mono" id="kpi-credit">₹3,150</div>
+            <div class="text-xs font-medium mt-1.5" style="color: var(--text-muted);">4 Customers pending</div>
+          </div>
+
+          <div class="apple-glass p-5">
+            <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Time Saved Daily</div>
+            <div class="text-3xl font-extrabold mt-2 tracking-tight font-mono" id="kpi-time-saved">2.25 Hours</div>
+            <div class="text-xs font-medium mt-1.5" style="color: var(--text-muted);">By eliminating paper typing</div>
+          </div>
+        </div>
+
+        <!-- Research Foundation Insight Card -->
+        <div class="apple-glass p-5 flex items-center justify-between gap-4" style="border-left: 4px solid var(--accent);">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Core Problem Solved (Pilot Sample: 18 Local Shops)</span>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-secondary);">
+              <strong style="color: var(--text-main);">Top Need: Stock &amp; Billing Tracking (55.6% of shops, ~2.25 hrs/day lost)</strong> in our pilot dataset of <strong style="color: var(--text-main);">18 shops near LPU Law Gate</strong>.
+              <strong style="color: var(--text-main);">83.3% of owners</strong> said they would use a simple AI tool if it worked via bill photos or Hindi/Punjabi queries instead of complex typing.
+            </p>
+          </div>
+          <button onclick="navigate('survey')" class="btn-secondary shrink-0 text-xs px-3.5 py-2 rounded-lg">
+            View 18-Shop Data &rarr;
+          </button>
+        </div>
+
+        <!-- Tables Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Low Stock with Quick POS Sell -->
+          <div class="apple-glass p-6 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3 pb-2" style="border-bottom: 1px solid var(--border-row);">
+              <h4 class="text-sm font-bold">Low Stock Products</h4>
+              <span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--danger-bg); color: var(--danger-text);">Reorder List</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                    <th class="pb-2 pr-2 font-semibold">Item Name</th>
+                    <th class="pb-2 pr-2 font-semibold whitespace-nowrap">In Stock</th>
+                    <th class="pb-2 pr-2 font-semibold">Price</th>
+                    <th class="pb-2 text-right font-semibold whitespace-nowrap">Quick Sale</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-low-tbody" class="row-divider"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Customer Debt Summary -->
+          <div class="apple-glass p-6 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-3 pb-2" style="border-bottom: 1px solid var(--border-row);">
+              <h4 class="text-sm font-bold">Pending Customer Debt (Udhar)</h4>
+              <span class="shrink-0 text-[11px] font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);">Khatta Ledger</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                    <th class="pb-2 pr-2 font-semibold">Customer</th>
+                    <th class="pb-2 pr-2 font-semibold whitespace-nowrap">Pending</th>
+                    <th class="pb-2 text-right font-semibold">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-khatta-tbody" class="row-divider"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: Scan Invoices -->
+      <div id="view-scanner" class="hidden apple-fade space-y-6">
+        <div class="apple-glass p-6">
+          <div class="max-w-2xl">
+            <h3 class="text-base font-bold">Supplier Bill Ingestion</h3>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);">
+              When deliveries arrive, paste the distributor's paper receipt. RetailOS extracts items, prices, and quantities to update store stock in one click.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="apple-glass p-6">
+            <div class="flex items-center justify-between pb-3 mb-4" style="border-bottom: 1px solid var(--border-card);">
+              <span class="text-xs font-bold">Sample Supplier Receipt (demo data)</span>
+              <span class="text-[11px] font-mono" style="color: var(--text-muted);">Invoice S-1042</span>
+            </div>
+            <textarea id="scanner-raw-text" rows="8" class="w-full rounded-xl p-3 text-xs font-mono mb-4 focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);">SHARMA GENERAL & KIRANA STORE (LPU Campus)
+Date: 21-Nov-2026 | Bill No: S-1042
+
+1. Amul Butter 500g        4 packs x 275 = 1,100
+2. Tata Salt 1kg           10 packets x 28 = 280
+3. Fortune Sunflower Oil 1L 5 pouches x 145 = 725
+4. Maggi Noodles 70g       24 packets x 14 = 336
+5. Parle-G Gold 250g       12 packs x 30 = 360</textarea>
+
+            <button onclick="processInvoice()" id="btn-process-invoice" class="btn-cta w-full py-2.5 rounded-xl text-xs shadow-sm">
+              Extract and Check Items
+            </button>
+          </div>
+
+          <div class="apple-glass p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-4" style="border-bottom: 1px solid var(--border-card);">
+                <span class="text-xs font-bold">Recognized Line Items (Editable)</span>
+                <span id="scanner-status-badge" class="text-[11px] px-2 py-0.5 rounded font-semibold" style="background: var(--ok-bg); color: var(--ok-text);">Ready to Add</span>
+              </div>
+              <div id="scanner-error-banner" class="hidden mb-3 p-3 rounded-lg text-xs" style="background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-text);"></div>
+
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                    <th class="pb-2 font-semibold">Item Name</th>
+                    <th class="pb-2 font-semibold">Qty</th>
+                    <th class="pb-2 font-semibold">Price</th>
+                    <th class="pb-2 text-right font-semibold">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody id="scanner-items-tbody" class="row-divider"></tbody>
+              </table>
+            </div>
+
+            <div class="pt-4 mt-6" style="border-top: 1px solid var(--border-card);">
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-xs font-medium" style="color: var(--text-muted);">Total Bill Amount:</span>
+                <span id="scanner-total-val" class="text-base font-bold font-mono">₹0.00</span>
+              </div>
+              <button onclick="commitStockUpdate()" id="btn-commit-invoice" class="btn-cta w-full py-2.5 rounded-xl text-xs shadow-sm">
+                Add Items Directly to Store Stock
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: Stock Catalog -->
+      <div id="view-inventory" class="hidden apple-fade space-y-6">
+        <div class="apple-glass p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4" style="border-bottom: 1px solid var(--border-card);">
+            <div>
+              <h3 class="text-base font-bold">Current Store Products</h3>
+              <p class="text-xs" style="color: var(--text-muted);">All items tracked in your SQLite store database.</p>
+            </div>
+            <div class="flex items-center space-x-3">
+              <input type="text" id="inventory-search" oninput="filterInventoryCatalog()" placeholder="Search product..."
+                class="rounded-lg px-3 py-1.5 text-xs focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+              <button onclick="loadInventoryCatalog()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">Refresh</button>
+            </div>
+          </div>
+
+          <div id="reorder-panel" class="mt-4"></div>
+          <div class="overflow-x-auto mt-4">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="uppercase tracking-wider text-[11px]" style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                  <th class="pb-3 font-semibold">Product Name</th>
+                  <th class="pb-3 font-semibold">Category</th>
+                  <th class="pb-3 font-semibold">Current Stock</th>
+                  <th class="pb-3 font-semibold">Reorder Alert At</th>
+                  <th class="pb-3 font-semibold">Selling Price</th>
+                  <th class="pb-3 font-semibold">Status</th>
+                  <th class="pb-3 text-right font-semibold">Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-full-tbody" class="row-divider"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: Customer Debt (Udhar) -->
+      <div id="view-khatta" class="hidden apple-fade space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="apple-glass p-6">
+            <h3 class="text-sm font-bold mb-1">Customer Credit Ledger</h3>
+            <p class="text-xs mb-4" style="color: var(--text-muted);">List of customers with pending balances.</p>
+
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                  <th class="pb-2 font-semibold">Customer Name</th>
+                  <th class="pb-2 font-semibold">Phone</th>
+                  <th class="pb-2 font-semibold">Balance Due</th>
+                  <th class="pb-2 text-right font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody id="khatta-ledger-tbody" class="row-divider"></tbody>
+            </table>
+          </div>
+
+          <div class="apple-glass p-6">
+            <h3 class="text-sm font-bold mb-1">WhatsApp Payment Reminder</h3>
+            <p class="text-xs mb-4" style="color: var(--text-muted);">Generates respectful, polite messages to recover pending money.</p>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <label class="block mb-1 font-medium" style="color: var(--text-muted);">Select Customer:</label>
+                <select id="khatta-cust-select" onchange="composeReminder()" class="w-full rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);"></select>
+              </div>
+
+              <div>
+                <label class="block mb-1 font-medium" style="color: var(--text-muted);">Language:</label>
+                <div class="flex space-x-6">
+                  <label class="flex items-center space-x-2"><input type="radio" name="rem-lang" value="Hinglish" checked onchange="composeReminder()"> <span>Hinglish</span></label>
+                  <label class="flex items-center space-x-2"><input type="radio" name="rem-lang" value="Hindi" onchange="composeReminder()"> <span>Hindi</span></label>
+                  <label class="flex items-center space-x-2"><input type="radio" name="rem-lang" value="Punjabi" onchange="composeReminder()"> <span>Punjabi</span></label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block mb-1 font-medium" style="color: var(--text-muted);">Store UPI ID (Optional, added to reminder):</label>
+                <input id="rem-upi-id" type="text" oninput="onUpiIdChange()" placeholder="e.g., sharmastore@okaxis" class="w-full rounded-lg p-2.5 text-xs font-mono focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+              </div>
+
+              <div>
+                <label class="block mb-1 font-medium" style="color: var(--text-muted);">Message Preview:</label>
+                <textarea id="rem-preview" rows="4" class="w-full rounded-lg p-3 text-xs focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);"></textarea>
+              </div>
+
+              <div class="flex gap-2">
+                <a id="rem-whatsapp-link" href="#" target="_blank" class="btn-cta flex-1 py-2.5 text-center rounded-lg shadow-sm">
+                  Send via WhatsApp Web
+                </a>
+                <button type="button" onclick="copyReminderMessage()" class="btn-secondary px-4 py-2.5 rounded-lg">
+                  Copy Message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-glass p-6">
+          <h3 class="text-sm font-bold mb-1">Record Payment or Add Udhar</h3>
+          <p class="text-xs mb-4" style="color: var(--text-muted);">Pick an existing customer or type a new name. Phone is optional.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <input id="khatta-pay-name" list="khatta-names" placeholder="Customer name" class="rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            <datalist id="khatta-names"></datalist>
+            <input id="khatta-pay-phone" placeholder="Phone (new customer)" class="rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            <input id="khatta-pay-amt" type="number" min="1" placeholder="Amount in Rs" class="rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            <div class="flex gap-2">
+              <button onclick="khattaTxn('payment')" class="btn-cta flex-1 py-2.5 rounded-lg">Record Payment</button>
+              <button onclick="khattaTxn('udhar')" class="btn-secondary flex-1 py-2.5 rounded-lg">Add Udhar</button>
+            </div>
+          </div>
+          <p id="khatta-pay-msg" class="text-xs mt-3 font-semibold" style="color: var(--text-main);"></p>
+        </div>
+
+        <!-- Customer Passbook History (You Gave / You Got) -->
+        <div class="apple-glass p-6">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 class="text-sm font-bold">Customer Passbook History (<span id="passbook-cust-title">All Customers</span>)</h3>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">Every credit given and payment received, saved automatically in SQLite.</p>
+            </div>
+            <button type="button" onclick="copyPassbookStatement()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs shrink-0">
+              Copy Statement
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                  <th class="pb-2 font-semibold">Date</th>
+                  <th class="pb-2 font-semibold">Type</th>
+                  <th class="pb-2 font-semibold">Amount</th>
+                  <th class="pb-2 font-semibold">Details</th>
+                </tr>
+              </thead>
+              <tbody id="khatta-passbook-tbody" class="row-divider"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: 18-Shop Market Survey -->
+      <div id="view-survey" class="hidden apple-fade space-y-6">
+        <div class="apple-glass p-6">
+          <div class="max-w-2xl">
+            <h3 class="text-base font-bold">18 Local Stores Study (Law Gate, Meheru &amp; UniMall &bull; Pilot Sample)</h3>
+            <p class="text-xs mt-1 leading-relaxed" style="color: var(--text-muted);">
+              Pilot sample dataset covering 18 shops around LPU Law Gate, Meheru, and UniMall.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="apple-glass p-6">
+            <h4 class="text-xs font-bold mb-4 uppercase tracking-wider">Daily Time Waste in Shops</h4>
+            <div class="h-64 flex items-center justify-center">
+              <canvas id="chart-pain-stripe"></canvas>
+            </div>
+          </div>
+
+          <div class="apple-glass p-6">
+            <h4 class="text-xs font-bold mb-4 uppercase tracking-wider">Why Shops Avoid Normal Software</h4>
+            <div class="h-64 flex items-center justify-center">
+              <canvas id="chart-barrier-stripe"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="apple-glass p-6">
+          <h4 class="text-xs font-bold mb-4 uppercase tracking-wider">Respondent Records</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card); background: var(--bg-sub);">
+                  <th class="py-2.5 px-2 font-semibold">Store Name</th>
+                  <th class="py-2.5 px-2 font-semibold">Category</th>
+                  <th class="py-2.5 px-2 font-semibold">Daily Waste</th>
+                  <th class="py-2.5 px-2 font-semibold">Main Problem</th>
+                  <th class="py-2.5 px-2 font-semibold">Main Barrier</th>
+                  <th class="py-2.5 px-2 text-right font-semibold">Willing to Adopt</th>
+                </tr>
+              </thead>
+              <tbody id="survey-records-tbody" class="row-divider"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOATING BOTTOM-RIGHT COPILOT DRAWER -->
+  <div id="floating-copilot-drawer" class="closed fixed bottom-20 right-6 z-50 w-96 max-w-[calc(100vw-2rem)] apple-glass shadow-2xl rounded-2xl overflow-hidden">
+    <div class="px-4 py-3 flex items-center justify-between" style="background: var(--bg-chrome); color: var(--text-on-chrome); border-bottom: 1px solid var(--border-card);">
+      <div class="flex items-center space-x-2">
+        <span class="w-2 h-2 rounded-full" style="background-color: var(--ok-text);"></span>
+        <span class="text-xs font-bold tracking-tight">Store AI Assistant</span>
+        <span class="text-[10px] px-1.5 py-0.5 rounded font-mono" style="background: var(--accent-soft); color: var(--accent);">Offline</span>
+      </div>
+      <button onclick="toggleCopilot()" class="opacity-80 hover:opacity-100 p-1 rounded-lg transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="copilot-drawer-messages" class="h-72 p-4 overflow-y-auto space-y-3 text-xs custom-scrollbar" style="background: var(--bg-sub);">
+      <div class="flex items-start space-x-2">
+        <div class="w-6 h-6 rounded-full btn-cta flex items-center justify-center text-[10px] shrink-0">AI</div>
+        <div class="p-3 rounded-xl rounded-tl-sm leading-relaxed" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-card);">
+          Hello! Ask me about stock quantities, low items, or pending customer balances in English or Hindi!
+        </div>
+      </div>
+    </div>
+
+    <div class="px-3 py-2 flex flex-wrap gap-1.5" style="background: var(--bg-card); border-top: 1px solid var(--border-card);">
+      <button onclick="askDrawerPrompt('Amul Butter stock?')" class="btn-secondary text-[11px] px-2.5 py-1 rounded-full">Amul Butter stock?</button>
+      <button onclick="askDrawerPrompt('Low stock alerts?')" class="btn-secondary text-[11px] px-2.5 py-1 rounded-full">Low stock alerts?</button>
+      <button onclick="askDrawerPrompt('Ramesh balance due?')" class="btn-secondary text-[11px] px-2.5 py-1 rounded-full">Ramesh balance?</button>
+    </div>
+
+    <div class="p-3 flex items-center space-x-2" style="background: var(--bg-card); border-top: 1px solid var(--border-card);">
+      <input type="text" id="drawer-input" placeholder="Ask anything about the store..."
+        class="flex-1 rounded-xl px-3 py-2 text-xs focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);"
+        onkeypress="if(event.key==='Enter') executeDrawerCopilot()" />
+      <button onclick="executeDrawerCopilot()" id="btn-drawer-send" class="btn-cta px-3.5 py-2 rounded-xl text-xs">Send</button>
+    </div>
+  </div>
+
+  <!-- FLOATING BOTTOM-RIGHT ACTION BUTTON (10% Accent) -->
+  <button onclick="toggleCopilot()" id="copilot-fab" class="btn-cta fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+  </button>
+
+  <!-- EDIT PRODUCT PRICE & REORDER LIMIT MODAL -->
+  <div id="edit-item-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div class="apple-glass w-full max-w-md p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--border-card);">
+        <h3 class="text-sm font-bold">Edit Product Price &amp; Reorder Limit</h3>
+        <button onclick="closeEditItemModal()" class="text-xs font-mono opacity-70 hover:opacity-100" aria-label="Close edit modal">ESC</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block mb-1 font-semibold" style="color: var(--text-muted);">Product Name</label>
+          <input type="text" id="edit-item-name" readonly class="w-full rounded-lg px-3 py-2 font-semibold opacity-80" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block mb-1 font-semibold" style="color: var(--text-muted);">Selling Price (₹)</label>
+            <input type="number" step="any" min="0" id="edit-item-price" class="w-full rounded-lg px-3 py-2 font-mono" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" style="color: var(--text-muted);">Reorder Alert At</label>
+            <input type="number" step="any" min="0" id="edit-item-limit" class="w-full rounded-lg px-3 py-2 font-mono" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end space-x-2 pt-3" style="border-top: 1px solid var(--border-card);">
+        <button onclick="closeEditItemModal()" class="btn-secondary px-3.5 py-2 rounded-lg text-xs">Cancel</button>
+        <button onclick="saveEditItem()" class="btn-cta px-4 py-2 rounded-lg text-xs">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const SEED_INV = [{"id": 2, "item_name": "Aashirvaad Atta 10kg", "category": "Groceries", "current_stock": 4.0, "unit": "bags", "reorder_threshold": 8.0, "unit_price": 440.0, "cost_price": 405.0, "last_updated": "2026-11-26 18:11:51"}, {"id": 8, "item_name": "Surf Excel Quick Wash 1kg", "category": "Household", "current_stock": 5.0, "unit": "kg", "reorder_threshold": 10.0, "unit_price": 155.0, "cost_price": 138.0, "last_updated": "2026-11-26 18:11:51"}, {"id": 10, "item_name": "Cadbury Dairy Milk Silk 60g", "category": "Chocolates", "current_stock": 12.0, "unit": "bars", "reorder_threshold": 10.0, "unit_price": 95.0, "cost_price": 80.0, "last_updated": "2026-11-21 11:10:59"}, {"id": 9, "item_name": "Nestle Everyday Dairy Whitener 400g", "category": "Dairy", "current_stock": 20.0, "unit": "packs", "reorder_threshold": 10.0, "unit_price": 240.0, "cost_price": 215.0, "last_updated": "2026-11-27 11:43:28"}, {"id": 1, "item_name": "Amul Butter 500g", "category": "Dairy", "current_stock": 49.0, "unit": "packs", "reorder_threshold": 10.0, "unit_price": 275.0, "cost_price": 255.0, "last_updated": "2026-11-27 11:43:11"}, {"id": 4, "item_name": "Fortune Sunflower Oil 1L", "category": "Groceries", "current_stock": 53.0, "unit": "pouches", "reorder_threshold": 10.0, "unit_price": 145.0, "cost_price": 130.0, "last_updated": "2026-11-27 11:43:11"}, {"id": 3, "item_name": "Tata Salt 1kg", "category": "Groceries", "current_stock": 144.0, "unit": "packets", "reorder_threshold": 15.0, "unit_price": 28.0, "cost_price": 23.0, "last_updated": "2026-11-27 11:43:11"}, {"id": 5, "item_name": "Maggi Noodles 70g", "category": "Snacks", "current_stock": 1656.0, "unit": "packets", "reorder_threshold": 24.0, "unit_price": 14.0, "cost_price": 11.5, "last_updated": "2026-11-27 11:43:11"}, {"id": 6, "item_name": "Parle-G Gold 250g", "category": "Bakery", "current_stock": 1692.0, "unit": "packs", "reorder_threshold": 12.0, "unit_price": 30.0, "cost_price": 25.0, "last_updated": "2026-11-27 11:43:11"}];
+    const SEED_KHATTA = [{"id": 2, "customer_name": "Amanpreet Singh (Flat-302)", "phone": "9812345678", "balance_due": 1420.0, "last_transaction_date": "2026-11-12", "status": "Overdue"}, {"id": 1, "customer_name": "Ramesh Verma (Hostel-5)", "phone": "9876543210", "balance_due": 850.0, "last_transaction_date": "2026-11-15", "status": "Overdue"}, {"id": 4, "customer_name": "Neha Gupta (Block-28)", "phone": "9781234567", "balance_due": 560.0, "last_transaction_date": "2026-11-19", "status": "Pending"}, {"id": 3, "customer_name": "Vikram Sharma (PG-4)", "phone": "9898989898", "balance_due": 320.0, "last_transaction_date": "2026-11-27", "status": "Pending"}];
+    const SEED_HIST = [{"id": 4, "customer_name": "Neha Gupta (Block-28)", "txn_type": "Gave", "amount": 560.0, "note": "Opening store credit balance", "created_at": "2026-11-19"}, {"id": 3, "customer_name": "Vikram Sharma (PG-4)", "txn_type": "Gave", "amount": 320.0, "note": "Opening store credit balance", "created_at": "2026-11-27"}, {"id": 2, "customer_name": "Amanpreet Singh (Flat-302)", "txn_type": "Gave", "amount": 1420.0, "note": "Opening store credit balance", "created_at": "2026-11-12"}, {"id": 1, "customer_name": "Ramesh Verma (Hostel-5)", "txn_type": "Gave", "amount": 850.0, "note": "Opening store credit balance", "created_at": "2026-11-15"}];
+    const SEED_SURVEY = {"records": [{"respondent_id": 1, "business_name": "Jai Maa Chintpurni Karyana Store", "category": "Kirana / Grocery", "location": "Law Gate Rd, Phagwara Sharki", "digitization_level": "Notebook & Cash", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.5, "pain_severity": 4, "primary_barrier": "Too technical", "willingness_to_adopt": "Yes", "preferred_input_mode": "Bill Photo"}, {"respondent_id": 2, "business_name": "Deepak Kirana Store", "category": "Kirana / Grocery", "location": "Law Gate Rd, Guru Hargobind Nagar", "digitization_level": "Notebook & UPI", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 3.0, "pain_severity": 5, "primary_barrier": "Too technical", "willingness_to_adopt": "Yes", "preferred_input_mode": "Hindi Voice"}, {"respondent_id": 3, "business_name": "BH1 WHSmith", "category": "Convenience Store", "location": "LPU Mall, inside LPU", "digitization_level": "Basic POS", "ai_awareness": "Yes - tried it", "current_ai_usage": "Used ChatGPT once", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.0, "pain_severity": 4, "primary_barrier": "High cost", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}, {"respondent_id": 4, "business_name": "Balaji Stores", "category": "General Store", "location": "Law Gate, Phagwara Sharki", "digitization_level": "Notebook & UPI", "ai_awareness": "No", "current_ai_usage": "Never", "daily_pain_point": "Udhar / Credit Book", "hours_lost_daily": 2.5, "pain_severity": 4, "primary_barrier": "Language (English)", "willingness_to_adopt": "Yes", "preferred_input_mode": "Punjabi Voice"}, {"respondent_id": 5, "business_name": "Santosh General Store", "category": "General Store", "location": "Law Gate, Phagwara Sharki", "digitization_level": "Notebook & Cash", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.5, "pain_severity": 4, "primary_barrier": "Too technical", "willingness_to_adopt": "Yes", "preferred_input_mode": "Bill Photo"}, {"respondent_id": 6, "business_name": "HP World (LPU)", "category": "Computer / Electronics", "location": "Block 15A, Shop 314, LPU", "digitization_level": "Notebook & UPI", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.0, "pain_severity": 4, "primary_barrier": "Too technical", "willingness_to_adopt": "Yes", "preferred_input_mode": "Bill Photo"}, {"respondent_id": 7, "business_name": "Arora Super Market", "category": "Departmental Store", "location": "Law Gate Rd, Guru Hargobind Nagar", "digitization_level": "POS Software", "ai_awareness": "Yes - tried it", "current_ai_usage": "ChatGPT for posts", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 3.5, "pain_severity": 4, "primary_barrier": "High cost", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}, {"respondent_id": 8, "business_name": "Patel General Store", "category": "General Store", "location": "Back side Law Gate", "digitization_level": "Notebook & Cash", "ai_awareness": "No", "current_ai_usage": "Never", "daily_pain_point": "Udhar / Credit Book", "hours_lost_daily": 2.0, "pain_severity": 3, "primary_barrier": "Language (English)", "willingness_to_adopt": "Yes", "preferred_input_mode": "Hindi Voice"}, {"respondent_id": 9, "business_name": "Cafe Coffee Day - LPU", "category": "Cafe / Beverages", "location": "Block 15A, LPU, near Bank of India", "digitization_level": "Excel & UPI", "ai_awareness": "Yes - tried it", "current_ai_usage": "Gemini sometimes", "daily_pain_point": "Customer Questions", "hours_lost_daily": 1.5, "pain_severity": 3, "primary_barrier": "High cost", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}, {"respondent_id": 10, "business_name": "My Basket", "category": "Grocery", "location": "Law Gate Rd", "digitization_level": "Notebook & UPI", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.5, "pain_severity": 4, "primary_barrier": "Too technical", "willingness_to_adopt": "Yes", "preferred_input_mode": "Bill Photo"}, {"respondent_id": 11, "business_name": "3 Star General & Dairy Store", "category": "Dairy & Grocery", "location": "Simar Enclave, Law Gate Rd", "digitization_level": "Notebook & UPI", "ai_awareness": "No", "current_ai_usage": "Never", "daily_pain_point": "Udhar / Credit Book", "hours_lost_daily": 2.0, "pain_severity": 4, "primary_barrier": "Language (English)", "willingness_to_adopt": "Yes", "preferred_input_mode": "Punjabi Voice"}, {"respondent_id": 12, "business_name": "Lovely Bake Studio", "category": "Bakery", "location": "Block 41-A, LPU Open Audi Road", "digitization_level": "Notebook & Cash", "ai_awareness": "No", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.0, "pain_severity": 3, "primary_barrier": "Too technical", "willingness_to_adopt": "Maybe", "preferred_input_mode": "Bill Photo"}, {"respondent_id": 13, "business_name": "Universal Medicos Medicines", "category": "Medical Store", "location": "Law Gate Rd, Meheru", "digitization_level": "Tally / POS", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 3.0, "pain_severity": 4, "primary_barrier": "Privacy / data fear", "willingness_to_adopt": "Maybe", "preferred_input_mode": "Simple Form"}, {"respondent_id": 14, "business_name": "Pranav Medical", "category": "Medical Store", "location": "Law Gate Rd (Near Royal PG)", "digitization_level": "Basic POS", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Stock & Billing", "hours_lost_daily": 2.5, "pain_severity": 4, "primary_barrier": "Privacy / data fear", "willingness_to_adopt": "Maybe", "preferred_input_mode": "Simple Form"}, {"respondent_id": 15, "business_name": "Lovely Sweets", "category": "Sweets & Bakery", "location": "LPU Campus / Uni Mall Area", "digitization_level": "WhatsApp & UPI", "ai_awareness": "Yes - tried it", "current_ai_usage": "ChatGPT for messages", "daily_pain_point": "Customer Questions", "hours_lost_daily": 1.5, "pain_severity": 3, "primary_barrier": "Too technical", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}, {"respondent_id": 16, "business_name": "The G Store", "category": "Mobile & Electronics", "location": "Uni Mall, inside LPU", "digitization_level": "WhatsApp & UPI", "ai_awareness": "Yes - tried it", "current_ai_usage": "ChatGPT for replies", "daily_pain_point": "Customer Questions", "hours_lost_daily": 2.0, "pain_severity": 3, "primary_barrier": "High cost", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}, {"respondent_id": 17, "business_name": "Kamal Electronics", "category": "Electronics", "location": "Maheru Rd, Onkar Nagar", "digitization_level": "Excel & Billing App", "ai_awareness": "Heard only", "current_ai_usage": "Never", "daily_pain_point": "Customer Questions", "hours_lost_daily": 2.0, "pain_severity": 3, "primary_barrier": "High cost", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}, {"respondent_id": 18, "business_name": "Print Cafe", "category": "Printing & Stationery", "location": "Level 3, Block 15A, Uni Mall", "digitization_level": "Excel & UPI", "ai_awareness": "Yes - tried it", "current_ai_usage": "ChatGPT occasionally", "daily_pain_point": "Customer Questions", "hours_lost_daily": 1.5, "pain_severity": 3, "primary_barrier": "High cost", "willingness_to_adopt": "Yes", "preferred_input_mode": "Simple Form"}], "total": 18, "avg_hours_lost": 2.25, "willingness_yes": 15, "willingness_pct": 83.3, "top_pain": "Stock & Billing", "top_pain_pct": 55.6, "barriers": {"Too technical": 7, "High cost": 6, "Language (English)": 3, "Privacy / data fear": 2}, "pain_points": {"Stock & Billing": 10, "Customer Questions": 5, "Udhar / Credit Book": 3}};
+
+    function loadStore(k, def) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : JSON.parse(JSON.stringify(def)); }
+      catch { return JSON.parse(JSON.stringify(def)); }
+    }
+    function saveStore(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+    function jsonRes(obj, status=200) {
+      return Promise.resolve(new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json' } }));
+    }
+
+    const origFetch = window.fetch.bind(window);
+    window.fetch = async function(input, init={}) {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (!url.startsWith('/api/')) return origFetch(input, init);
+      const method = (init.method || 'GET').toUpperCase();
+      const body = init.body ? JSON.parse(init.body) : {};
+
+      if (url === '/api/status') {
+        return jsonRes({ status: 'online', model_name: 'RetailOS Browser Demo', model_online: true, inference_engine: 'GitHub Pages Static Runtime', speed: 'Instant', team: 'Group 22', lead_developer: 'Rizul Chauhan (12525959)' });
+      }
+      if (url === '/api/inventory') return jsonRes(loadStore('ros_inv_v1', SEED_INV));
+      if (url === '/api/inventory/sell' && method === 'POST') {
+        const items = loadStore('ros_inv_v1', SEED_INV);
+        const it = items.find(x => x.item_name === body.item_name);
+        if (!it || it.stock_qty < (body.qty || 1)) return jsonRes({ detail: 'Insufficient stock' }, 400);
+        it.stock_qty -= (body.qty || 1);
+        it.status = it.stock_qty <= 0 ? 'OUT OF STOCK' : (it.stock_qty <= it.reorder_limit ? 'LOW STOCK' : 'HEALTHY');
+        saveStore('ros_inv_v1', items);
+        return jsonRes({ status: 'success', message: `Sold ${body.qty || 1} of ${body.item_name}` });
+      }
+      if (url === '/api/inventory/restock' && method === 'POST') {
+        const items = loadStore('ros_inv_v1', SEED_INV);
+        const it = items.find(x => x.item_name === body.item_name);
+        if (it) {
+          it.stock_qty += (body.qty || 1);
+          it.status = it.stock_qty <= 0 ? 'OUT OF STOCK' : (it.stock_qty <= it.reorder_limit ? 'LOW STOCK' : 'HEALTHY');
+          saveStore('ros_inv_v1', items);
+        }
+        return jsonRes({ status: 'success', message: `Restocked ${body.item_name}` });
+      }
+      if (url === '/api/inventory/update' && method === 'POST') {
+        const items = loadStore('ros_inv_v1', SEED_INV);
+        const it = items.find(x => x.item_name === body.item_name);
+        if (it) {
+          it.selling_price = Number(body.selling_price);
+          it.reorder_limit = Number(body.reorder_limit);
+          it.status = it.stock_qty <= 0 ? 'OUT OF STOCK' : (it.stock_qty <= it.reorder_limit ? 'LOW STOCK' : 'HEALTHY');
+          saveStore('ros_inv_v1', items);
+        }
+        return jsonRes({ status: 'success', message: `Updated ${body.item_name}` });
+      }
+      if (url === '/api/inventory/delete' && method === 'POST') {
+        let items = loadStore('ros_inv_v1', SEED_INV).filter(x => x.item_name !== body.item_name);
+        saveStore('ros_inv_v1', items);
+        return jsonRes({ status: 'success', message: `Removed ${body.item_name}` });
+      }
+      if (url === '/api/inventory/commit' && method === 'POST') {
+        const items = loadStore('ros_inv_v1', SEED_INV);
+        for (const row of (body.items || [])) {
+          const ex = items.find(x => x.item_name.toLowerCase().includes(row.item_name.toLowerCase()) || row.item_name.toLowerCase().includes(x.item_name.toLowerCase()));
+          if (ex) {
+            ex.stock_qty += Number(row.qty || 0);
+            ex.status = ex.stock_qty <= ex.reorder_limit ? 'LOW STOCK' : 'HEALTHY';
+          } else {
+            items.push({ item_name: row.item_name, category: 'General', stock_qty: Number(row.qty || 0), unit: 'units', reorder_limit: 10, selling_price: Number(row.unit_price || 0), status: 'HEALTHY' });
+          }
+        }
+        saveStore('ros_inv_v1', items);
+        return jsonRes({ status: 'success', message: `Updated ${(body.items || []).length} items in store inventory` });
+      }
+      if (url === '/api/khatta') return jsonRes(loadStore('ros_khatta_v1', SEED_KHATTA));
+      if (url.startsWith('/api/khatta/history')) {
+        const h = loadStore('ros_hist_v1', SEED_HIST);
+        const q = url.split('customer_name=')[1];
+        if (q) {
+          const name = decodeURIComponent(q);
+          return jsonRes(h.filter(r => r.customer_name === name));
+        }
+        return jsonRes(h);
+      }
+      if (url === '/api/khatta/payment' && method === 'POST') {
+        let k = loadStore('ros_khatta_v1', SEED_KHATTA);
+        const h = loadStore('ros_hist_v1', SEED_HIST);
+        const c = k.find(x => x.customer_name.toLowerCase() === (body.customer_name || '').toLowerCase());
+        if (!c) return jsonRes({ detail: 'Customer not found' }, 404);
+        c.balance_due = Math.max(0, c.balance_due - Number(body.amount || 0));
+        c.last_transaction_date = new Date().toISOString().slice(0, 10);
+        h.unshift({ customer_name: c.customer_name, txn_type: 'Got', amount: Number(body.amount || 0), note: 'Payment received', created_at: c.last_transaction_date });
+        k = k.filter(x => x.balance_due > 0);
+        saveStore('ros_khatta_v1', k);
+        saveStore('ros_hist_v1', h);
+        return jsonRes({ status: 'success', message: `Recorded Rs. ${body.amount} payment from ${c.customer_name}` });
+      }
+      if (url === '/api/khatta/add' && method === 'POST') {
+        const k = loadStore('ros_khatta_v1', SEED_KHATTA);
+        const h = loadStore('ros_hist_v1', SEED_HIST);
+        const today = new Date().toISOString().slice(0, 10);
+        let c = k.find(x => x.customer_name.toLowerCase() === (body.customer_name || '').toLowerCase());
+        if (c) { c.balance_due += Number(body.amount || 0); c.last_transaction_date = today; }
+        else { c = { customer_name: body.customer_name, phone: body.phone || 'Not provided', balance_due: Number(body.amount || 0), last_transaction_date: today, status: 'Pending' }; k.unshift(c); }
+        h.unshift({ customer_name: c.customer_name, txn_type: 'Gave', amount: Number(body.amount || 0), note: 'Credit added', created_at: today });
+        saveStore('ros_khatta_v1', k);
+        saveStore('ros_hist_v1', h);
+        return jsonRes({ status: 'success', message: `Added Rs. ${body.amount} udhar for ${c.customer_name}` });
+      }
+      if (url === '/api/khatta/reminder' && method === 'POST') {
+        const upi = (body.upi_id || '').trim();
+        let msg = `Hello ${body.customer_name} ji, polite reminder regarding your pending store balance of Rs. ${Number(body.amount).toLocaleString('en-IN', {minimumFractionDigits:2})} (since ${body.due_date}). Please pay via GPay/PhonePe or at the store. Thank you! - Sharma General Store`;
+        if (body.language === 'Hindi') msg = `नमस्ते ${body.customer_name} जी, शर्मा जनरल स्टोर पर आपका ₹${Number(body.amount).toLocaleString('en-IN', {minimumFractionDigits:2})} का बकाया है। कृपया सुविधा अनुसार UPI या नकद भुगतान कर दें। धन्यवाद!`;
+        else if (body.language === 'Punjabi') msg = `ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ${body.customer_name} ਜੀ, ਸ਼ਰਮਾ ਜਨਰਲ ਸਟੋਰ 'ਤੇ ਤੁਹਾਡਾ ₹${Number(body.amount).toLocaleString('en-IN', {minimumFractionDigits:2})} ਦਾ ਖਾਤਾ ਬਕਾਇਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਲਦੀ UPI ਜਾਂ ਨਕਦ ਭੁਗਤਾਨ ਕਰ ਦਿਓ ਜੀ। ਧੰਨਵਾਦ!`;
+        if (upi) msg += ` (UPI ID: ${upi})`;
+        return jsonRes({ message: msg });
+      }
+      if (url === '/api/survey') return jsonRes(SEED_SURVEY);
+      if (url === '/api/ai/scan-bill' && method === 'POST') {
+        const lines = (body.raw_text || '').split(/\n/);
+        const items = [];
+        for (const ln of lines) {
+          const m = ln.match(/(?:\d+\.\s*)?(.+?)\s+(\d+)\s*(?:packs?|packets?|pouches?|bags?|kg|units?)?\s*[x*]\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)/i);
+          if (m) {
+            const qty = Number(m[2]), price = Number(m[3]), stated = Number(m[4]);
+            const calc = qty * price;
+            const mismatch = Math.abs(calc - stated) > 0.01;
+            items.push({ item_name: m[1].trim(), qty, unit_price: price, line_total: calc, needs_review: mismatch, note: mismatch ? `bill says ${stated} but ${qty} x ${price} = ${calc}` : '' });
+          }
+        }
+        if (!items.length) return jsonRes({ status: 'uncertain', items: [], total_amount: 0, message: 'Could not read clear item lines from pasted text.' });
+        const total = items.reduce((a, b) => a + b.line_total, 0);
+        return jsonRes({ status: items.some(x => x.needs_review) ? 'needs_review' : 'ok', items, total_amount: total });
+      }
+      if (url === '/api/ai/chat' && method === 'POST') {
+        const q = (body.query || '').toLowerCase();
+        const items = loadStore('ros_inv_v1', SEED_INV);
+        const k = loadStore('ros_khatta_v1', SEED_KHATTA);
+        const sellM = q.match(/sell\s+(\d+)\s+(.+)/i);
+        if (sellM) {
+          const qty = Number(sellM[1]), term = sellM[2].trim();
+          const it = items.find(x => x.item_name.toLowerCase().includes(term));
+          if (!it) return jsonRes({ reply: `Could not find "${term}" in store inventory.`, confirm: false });
+          return jsonRes({ reply: `Sell ${qty} of ${it.item_name}?`, confirm: true, action: { type: 'sell', item_name: it.item_name, qty } });
+        }
+        if (q.includes('low')) {
+          const low = items.filter(x => x.stock_qty <= x.reorder_limit && x.stock_qty > 0).map(x => `${x.item_name} (${x.stock_qty} ${x.unit})`);
+          return jsonRes({ reply: low.length ? `Low stock items: ${low.join(', ')}. Total pending udhar is Rs. ${k.reduce((a,b)=>a+b.balance_due,0)}.` : 'All store items are healthy!', confirm: false });
+        }
+        if (q.includes('udhar') || q.includes('credit') || q.includes('balance') || q.includes('ramesh') || q.includes('aman')) {
+          const cust = k.find(c => q.includes(c.customer_name.split(' ')[0].toLowerCase()));
+          if (cust) return jsonRes({ reply: `${cust.customer_name} owes Rs. ${cust.balance_due} (since ${cust.last_transaction_date}).`, confirm: false });
+          return jsonRes({ reply: `${k.length} customers have Rs. ${k.reduce((a,b)=>a+b.balance_due,0)} pending total.`, confirm: false });
+        }
+        if (q.includes('butter') || q.includes('atta') || q.includes('stock') || q.includes('maggi')) {
+          const it = items.find(x => q.includes(x.item_name.split(' ')[0].toLowerCase()));
+          if (it) return jsonRes({ reply: `${it.item_name}: ${it.stock_qty} ${it.unit} in stock at Rs. ${it.selling_price} (${it.status}).`, confirm: false });
+          return jsonRes({ reply: `Store has ${items.length} active products tracked in SQLite/local storage.`, confirm: false });
+        }
+        return jsonRes({ reply: 'I can only answer questions about Sharma General Store inventory, bills, and customer credit.', confirm: false });
+      }
+      return origFetch(input, init);
+    };
+  })();
+  </script>
+
+  <!-- JavaScript Logic -->
+  <script>
+    let inventoryState = [];
+    let khattaState = [];
+    let scannedItemsState = [];
+    let surveyDataCache = null;
+    let painChart = null;
+    let barrierChart = null;
+    let isCopilotOpen = false;
+
+    const pageTitles = {
+      'dashboard': 'Store Overview',
+      'scanner': 'Supplier Bill Ingestion',
+      'inventory': 'Store Stock Catalog',
+      'khatta': 'Customer Debt Ledger',
+      'survey': '18-Shop Market Survey'
+    };
+
+    const chartPalettes = {
+      startup: ['#C6F432', '#FFFFFF', '#71717A', '#A3E635', '#52525B'],
+      classy: ['#14213D', '#FF6B5B', '#4A6FA5', '#E09F3E', '#52607A'],
+      brand: ['#1F3D2B', '#8B5CF6', '#2D6A4F', '#A78BFA', '#4D6355'],
+      whitecoral: ['#111827', '#FF6B5B', '#374151', '#F59E0B', '#6B7280']
+    };
+
+    function setPalette(name) {
+      document.documentElement.setAttribute('data-palette', name);
+      localStorage.setItem('retailos_reel_palette_v2', name);
+      ['startup', 'classy', 'brand', 'whitecoral'].forEach(p => {
+        const el = document.getElementById(`pal-${p}`);
+        const mel = document.getElementById(`pal-m-${p}`);
+        if (el) el.classList.toggle('active-chip', p === name);
+        if (mel) mel.classList.toggle('active-chip', p === name);
+      });
+      if (surveyDataCache) renderSurveyCharts(surveyDataCache);
+    }
+
+    function toggleSidebar() {
+      const aside = document.getElementById('app-sidebar');
+      const headerBtn = document.getElementById('header-sidebar-toggle');
+      const collapsed = aside.classList.toggle('sidebar-collapsed');
+      if (headerBtn) headerBtn.classList.toggle('hidden', !collapsed);
+      localStorage.setItem('retailos_sidebar_collapsed', collapsed ? '1' : '0');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toggleCopilot() {
+      const drawer = document.getElementById('floating-copilot-drawer');
+      isCopilotOpen = !isCopilotOpen;
+      if (isCopilotOpen) {
+        drawer.classList.remove('closed');
+        drawer.classList.add('open');
+        setTimeout(() => document.getElementById('drawer-input').focus(), 150);
+      } else {
+        drawer.classList.remove('open');
+        drawer.classList.add('closed');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        toggleCopilot();
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleSidebar();
+      }
+    });
+
+    function cleanOutput(text) {
+      if (!text) return '';
+      let s = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+      s = s.replace(/\*\*(.*?)\*\*/g, '$1');
+      s = s.replace(/\*(.*?)\*/g, '$1');
+      s = s.replace(/\*\*/g, '').replace(/\*/g, '');
+      s = s.replace(/^\s*[\*\-•]\s*/gm, '');
+      return s.trim();
+    }
+
+    async function executeDrawerCopilot() {
+      const input = document.getElementById('drawer-input');
+      const q = input.value.trim();
+      if (!q) return;
+
+      const container = document.getElementById('copilot-drawer-messages');
+      container.innerHTML += `
+        <div class="flex items-start justify-end space-x-2">
+          <div class="btn-cta p-3 rounded-xl rounded-tr-sm max-w-[80%] leading-relaxed">
+            ${escapeHtml(q)}
+          </div>
+        </div>
+      `;
+      input.value = '';
+      container.scrollTop = container.scrollHeight;
+
+      const loadId = 'load-' + Date.now();
+      container.innerHTML += `
+        <div id="${loadId}" class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full btn-cta flex items-center justify-center text-[10px] shrink-0">AI</div>
+          <div class="p-3 rounded-xl rounded-tl-sm" style="background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-card);">
+            Thinking...
+          </div>
+        </div>
+      `;
+      container.scrollTop = container.scrollHeight;
+
+      try {
+        const res = await fetch('/api/ai/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({query: q})
+        });
+        const data = await res.json();
+        if (data.action && data.action.type === 'navigate') { setTimeout(() => navigate(data.action.view), 500); }
+        const el = document.getElementById(loadId);
+        if (el) el.remove();
+
+        container.innerHTML += `
+          <div class="flex items-start space-x-2">
+            <div class="w-6 h-6 rounded-full btn-cta flex items-center justify-center text-[10px] shrink-0">AI</div>
+            <div class="p-3 rounded-xl rounded-tl-sm leading-relaxed" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-card);">
+              ${escapeHtml(cleanOutput(data.answer))}${renderActionButtons(data)}
+            </div>
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      } catch (err) {
+        const el = document.getElementById(loadId);
+        if (el) el.remove();
+        container.innerHTML += `<div class="text-[11px]" style="color: var(--danger-text);">Connection error.</div>`;
+      }
+    }
+
+    function renderActionButtons(data) {
+      const a = data && data.action;
+      if (!a || !a.confirm) return '';
+      window.__acts = window.__acts || {};
+      const id = 'act' + Date.now();
+      window.__acts[id] = a;
+      return `<div class="mt-2 flex gap-2" id="${id}">
+        <button onclick="runChatAction('${id}')" class="btn-cta px-3 py-1 rounded-lg text-xs font-semibold">Confirm</button>
+        <button onclick="cancelChatAction('${id}')" class="px-3 py-1 rounded-lg text-xs font-semibold" style="border:1px solid var(--border-card); color: var(--text-main);">Cancel</button>
+      </div>`;
+    }
+
+    function cancelChatAction(id) {
+      const box = document.getElementById(id);
+      if (box) box.innerHTML = '<span class="text-xs" style="color: var(--text-muted);">Cancelled.</span>';
+    }
+
+    async function runChatAction(id) {
+      const a = (window.__acts || {})[id];
+      const box = document.getElementById(id);
+      if (!a || !box) return;
+      const routes = {
+        sell: ['/api/inventory/sell', {item_name: a.item_name, quantity: a.quantity}],
+        restock: ['/api/inventory/restock', {item_name: a.item_name, quantity: a.quantity}],
+        payment: ['/api/khatta/payment', {customer_name: a.customer_name, amount_paid: a.amount}],
+        udhar: ['/api/khatta/add', {customer_name: a.customer_name, phone: '', amount: a.amount}]
+      };
+      const r = routes[a.type];
+      if (!r) return;
+      box.innerHTML = '<span class="text-xs" style="color: var(--text-muted);">Working...</span>';
+      try {
+        const res = await fetch(r[0], {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(r[1])});
+        const d = await res.json();
+        box.innerHTML = '<span class="text-xs font-semibold" style="color: var(--ok-text, var(--text-main));">Done: ' + escapeHtml(d.message || 'saved') + '</span>';
+        delete window.__acts[id];
+        if (typeof loadDashboardData === 'function') loadDashboardData();
+        if (typeof loadInventoryCatalog === 'function') loadInventoryCatalog();
+        if (typeof loadKhattaLedger === 'function') loadKhattaLedger();
+      } catch (e) {
+        box.innerHTML = '<span class="text-xs" style="color: var(--danger-text);">Could not save. Try again.</span>';
+      }
+    }
+
+    function askDrawerPrompt(p) {
+      document.getElementById('drawer-input').value = p;
+      executeDrawerCopilot();
+    }
+
+    function navigate(viewId) {
+      document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.apple-nav-link').forEach(el => el.classList.remove('active'));
+
+      const activeView = document.getElementById(`view-${viewId}`);
+      const activeNav = document.getElementById(`nav-${viewId}`);
+      if (activeView) {
+        activeView.classList.remove('hidden');
+        activeView.classList.remove('apple-fade');
+        void activeView.offsetWidth;
+        activeView.classList.add('apple-fade');
+      }
+      if (activeNav) activeNav.classList.add('active');
+
+      document.getElementById('page-title').innerText = pageTitles[viewId] || 'Store Management';
+
+      if (viewId === 'dashboard') loadDashboardData();
+      if (viewId === 'inventory') loadInventoryCatalog();
+      if (viewId === 'khatta') loadKhattaLedger();
+      if (viewId === 'survey') loadSurveyView();
+    }
+
+    async function quickSellItem(itemName) {
+      try {
+        await fetch('/api/inventory/sell', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({item_name: itemName, quantity: 1.0})
+        });
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function uiToast(msg) {
+      let t = document.getElementById('ui-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'ui-toast';
+        t.setAttribute('role', 'status');
+        t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;background:#1F2937;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function suggestedQty(i) {
+      return Math.max(Math.ceil(i.reorder_threshold * 2 - i.current_stock), 1);
+    }
+
+    function renderReorderPanel(items) {
+      const el = document.getElementById('reorder-panel');
+      if (!el) return;
+      const low = (items || []).filter(i => i.current_stock <= i.reorder_threshold);
+      if (!low.length) {
+        el.innerHTML = '<div class="p-3 rounded-lg text-xs font-semibold" style="background: var(--ok-bg); color: var(--ok-text);">All items are above their reorder level. Nothing to order.</div>';
+        return;
+      }
+      el.innerHTML = '<div class="p-3 rounded-lg text-xs" style="background: var(--danger-bg); color: var(--danger-text);"><p class="font-bold mb-2">Suggested reorder (' + low.length + ' item' + (low.length > 1 ? 's' : '') + ' low). Quantity brings stock to twice the alert level.</p><div class="flex flex-wrap gap-2" id="reorder-chips"></div></div>';
+      const chips = el.querySelector('#reorder-chips');
+      low.forEach(i => {
+        const q = suggestedQty(i);
+        const btn = document.createElement('button');
+        btn.className = 'btn-secondary px-2.5 py-1 rounded-lg text-[11px]';
+        btn.textContent = i.item_name + ': order ' + q + ' ' + i.unit + '  (+ add)';
+        btn.addEventListener('click', () => restockCatalogItem(i.item_name, q));
+        chips.appendChild(btn);
+      });
+    }
+
+    async function restockCatalogItem(itemName, qty) {
+      if (qty === undefined) {
+        const v = prompt('How many to add to ' + itemName + '?', '10');
+        if (v === null) return;
+        qty = parseFloat(v);
+      }
+      if (!(qty > 0)) { uiToast('Enter a number greater than 0'); return; }
+      try {
+        const res = await fetch('/api/inventory/restock', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({item_name: itemName, quantity: qty})});
+        const d = await res.json();
+        uiToast(d.message || 'Stock updated');
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (e) { uiToast('Could not update stock'); }
+    }
+
+    async function khattaTxn(kind) {
+      const name = document.getElementById('khatta-pay-name').value.trim();
+      const phone = document.getElementById('khatta-pay-phone').value.trim();
+      const amt = parseFloat(document.getElementById('khatta-pay-amt').value);
+      const msg = document.getElementById('khatta-pay-msg');
+      const existing = (khattaState || []).find(c => c.customer_name.toLowerCase() === name.toLowerCase());
+      if (!name) { msg.textContent = 'Type a customer name.'; return; }
+      if (!(amt > 0)) { msg.textContent = 'Enter an amount greater than 0.'; return; }
+      if (kind === 'payment') {
+        if (!existing) { msg.textContent = 'No such customer. Use Add Udhar to create one.'; return; }
+        if (amt > existing.balance_due) { msg.textContent = 'Payment is more than the Rs ' + existing.balance_due + ' due.'; return; }
+      }
+      const url = kind === 'payment' ? '/api/khatta/payment' : '/api/khatta/add';
+      const body = kind === 'payment' ? {customer_name: existing.customer_name, amount_paid: amt} : {customer_name: existing ? existing.customer_name : name, phone: phone, amount: amt};
+      try {
+        const res = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        const d = await res.json();
+        msg.textContent = d.message || 'Saved';
+        document.getElementById('khatta-pay-amt').value = '';
+        await loadKhattaLedger();
+        if (typeof loadDashboardData === 'function') loadDashboardData();
+      } catch (e) { msg.textContent = 'Could not save. Try again.'; }
+    }
+
+    async function deleteCatalogItem(itemName) {
+      if (!confirm('Remove ' + itemName + ' from the catalog?')) return;
+      try {
+        await fetch('/api/inventory/delete', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({item_name: itemName, quantity: 0})
+        });
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadDashboardData() {
+      const [invRes, khRes] = await Promise.all([
+        fetch('/api/inventory'),
+        fetch('/api/khatta')
+      ]);
+      inventoryState = await invRes.json();
+      khattaState = await khRes.json();
+
+      document.getElementById('kpi-skus').innerText = `${inventoryState.length}`;
+      const lowItems = inventoryState.filter(i => i.current_stock > 0 && i.current_stock <= i.reorder_threshold);
+      document.getElementById('kpi-low-stock').innerText = `${lowItems.length} Items`;
+
+      const totalDue = khattaState.reduce((sum, c) => sum + c.balance_due, 0);
+      document.getElementById('kpi-credit').innerText = `₹${totalDue.toLocaleString('en-IN', {maximumFractionDigits: 0})}`;
+
+      const lowTbody = document.getElementById('overview-low-tbody');
+      lowTbody.innerHTML = '';
+      if (!lowItems.length) {
+        lowTbody.innerHTML = `<tr><td colspan="4" class="py-4 text-center text-xs" style="color: var(--text-muted);">No active low-stock items remaining.</td></tr>`;
+      } else {
+        lowItems.forEach(i => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="py-2.5 pr-2 font-semibold">${escapeHtml(i.item_name)}</td>
+            <td class="py-2.5 pr-2 font-mono font-bold whitespace-nowrap" style="color: var(--danger-text);">${i.current_stock} ${escapeHtml(i.unit)}</td>
+            <td class="py-2.5 pr-2 font-mono font-medium whitespace-nowrap">₹${i.unit_price}</td>
+            <td class="py-2.5 text-right whitespace-nowrap">
+              <button class="btn-cta px-2.5 py-1 rounded-lg text-[11px] shadow-sm">Sell 1</button>
+            </td>
+          `;
+          row.querySelector('button').addEventListener('click', () => quickSellItem(i.item_name));
+          lowTbody.appendChild(row);
+        });
+      }
+
+      const khTbody = document.getElementById('overview-khatta-tbody');
+      khTbody.innerHTML = '';
+      khattaState.slice(0, 4).forEach(c => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="py-2.5 pr-2">
+            <div class="font-semibold">${escapeHtml(c.customer_name)}</div>
+            <div class="text-[11px] font-mono" style="color: var(--text-muted);">${escapeHtml(c.phone)}</div>
+          </td>
+          <td class="py-2.5 pr-2 font-mono font-bold whitespace-nowrap">₹${c.balance_due.toLocaleString()}</td>
+          <td class="py-2.5 text-right whitespace-nowrap">
+            <button onclick="navigate('khatta')" class="btn-cta px-2.5 py-1 rounded-lg text-[11px] shadow-sm">Remind</button>
+          </td>
+        `;
+        khTbody.appendChild(row);
+      });
+    }
+
+    function renderScannedItemsTable() {
+      const tbody = document.getElementById('scanner-items-tbody');
+      tbody.innerHTML = '';
+      let total = 0;
+      scannedItemsState.forEach((i, idx) => {
+        i.line_total = (parseFloat(i.quantity) || 0) * (parseFloat(i.unit_price) || 0);
+        total += i.line_total;
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-2 pr-2">
+              <input type="text" value="${escapeHtml(i.item_name)}" onchange="updateScannedField(${idx}, 'item_name', this.value)"
+                class="w-full rounded px-2 py-1 text-xs font-semibold" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            </td>
+            <td class="py-2 pr-2 w-20">
+              <input type="number" step="any" min="0" value="${i.quantity}" oninput="updateScannedField(${idx}, 'quantity', this.value)"
+                class="w-full rounded px-2 py-1 text-xs font-mono" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            </td>
+            <td class="py-2 pr-2 w-24">
+              <input type="number" step="any" min="0" value="${i.unit_price}" oninput="updateScannedField(${idx}, 'unit_price', this.value)"
+                class="w-full rounded px-2 py-1 text-xs font-mono" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            </td>
+            <td class="py-2 text-right font-mono font-bold" id="scan-sub-${idx}">₹${i.line_total.toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+          </tr>
+        `;
+      });
+      document.getElementById('scanner-total-val').innerText = `₹${total.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+    }
+
+    function updateScannedField(idx, field, val) {
+      if (field === 'item_name') {
+        scannedItemsState[idx].item_name = val;
+      } else {
+        scannedItemsState[idx][field] = parseFloat(val) || 0;
+      }
+      const lineTotal = (parseFloat(scannedItemsState[idx].quantity) || 0) * (parseFloat(scannedItemsState[idx].unit_price) || 0);
+      scannedItemsState[idx].line_total = lineTotal;
+      const subEl = document.getElementById(`scan-sub-${idx}`);
+      if (subEl) subEl.innerText = `₹${lineTotal.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      const grandTotal = scannedItemsState.reduce((sum, x) => sum + (x.line_total || 0), 0);
+      document.getElementById('scanner-total-val').innerText = `₹${grandTotal.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+    }
+
+    async function processInvoice() {
+      const text = document.getElementById('scanner-raw-text').value;
+      const btn = document.getElementById('btn-process-invoice');
+      const errBanner = document.getElementById('scanner-error-banner');
+      const badge = document.getElementById('scanner-status-badge');
+      btn.innerText = 'Extracting line items...';
+
+      const res = await fetch('/api/ai/scan-bill', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({raw_text: text})
+      });
+      const data = await res.json();
+      btn.innerText = 'Extract and Check Items';
+
+      if (data.status === 'uncertain' || !data.items.length) {
+        scannedItemsState = [];
+        errBanner.innerText = data.message || 'AI could not parse this bill. Please enter Item Qty Price per line.';
+        errBanner.classList.remove('hidden');
+        badge.innerText = 'Uncertain / Needs Fix';
+        badge.style.background = 'var(--danger-bg)';
+        badge.style.color = 'var(--danger-text)';
+        renderScannedItemsTable();
+        return;
+      }
+
+      const flagged = data.items.filter(i => i.needs_review);
+      const unread = data.unreadable_lines || [];
+      if (flagged.length || unread.length) {
+        const msgs = [];
+        flagged.forEach(i => msgs.push(i.item_name + ': ' + i.review_reason));
+        unread.forEach(l => msgs.push('could not read "' + l + '"'));
+        errBanner.innerText = 'Please check before adding (' + Math.round((data.confidence || 0) * 100) + '% of lines passed the checks): ' + msgs.join(' | ');
+        errBanner.classList.remove('hidden');
+        badge.innerText = 'Please check ' + (flagged.length + unread.length) + ' line(s)';
+        badge.style.background = 'var(--danger-bg)';
+        badge.style.color = 'var(--danger-text)';
+      } else {
+        errBanner.classList.add('hidden');
+        badge.innerText = 'All lines checked - ready to add';
+        badge.style.background = 'var(--ok-bg)';
+        badge.style.color = 'var(--ok-text)';
+      }
+      scannedItemsState = data.items;
+      renderScannedItemsTable();
+    }
+
+    async function commitStockUpdate() {
+      if (!scannedItemsState.length) return alert('No items scanned yet.');
+      const btn = document.getElementById('btn-commit-invoice');
+      btn.innerText = 'Writing to database...';
+
+      await fetch('/api/inventory/commit', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(scannedItemsState)
+      });
+      btn.innerText = 'Stock Successfully Added!';
+      setTimeout(() => btn.innerText = 'Add Items Directly to Store Stock', 2500);
+      loadDashboardData();
+    }
+
+    async function loadInventoryCatalog() {
+      const res = await fetch('/api/inventory');
+      inventoryState = await res.json();
+      renderInventoryCatalog(inventoryState);
+    }
+
+    function renderInventoryCatalog(items) {
+      const tbody = document.getElementById('inventory-full-tbody');
+      tbody.innerHTML = '';
+      renderReorderPanel(inventoryState);
+      items.forEach(i => {
+        const isOut = i.current_stock <= 0;
+        const isLow = i.current_stock > 0 && i.current_stock <= i.reorder_threshold;
+        const badge = isOut
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--bg-sub); color: var(--text-muted); border: 1px solid var(--border-card);">OUT OF STOCK</span>`
+          : isLow
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--danger-bg); color: var(--danger-text);">LOW STOCK</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--ok-bg); color: var(--ok-text);">HEALTHY</span>`;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="py-3 font-semibold">${escapeHtml(i.item_name)}</td>
+          <td class="py-3" style="color: var(--text-muted);">${escapeHtml(i.category)}</td>
+          <td class="py-3 font-mono font-bold" style="color: ${(isLow || isOut) ? 'var(--danger-text)' : 'var(--text-main)'};">${i.current_stock} ${escapeHtml(i.unit)}</td>
+          <td class="py-3 font-mono" style="color: var(--text-muted);">${i.reorder_threshold} ${escapeHtml(i.unit)}</td>
+          <td class="py-3 font-mono font-bold">₹${i.unit_price}</td>
+          <td class="py-3">${badge}</td>
+          <td class="py-3 text-right whitespace-nowrap">
+            <div class="inline-flex items-center space-x-1.5">
+              <button data-sell-btn class="btn-cta px-2.5 py-1 rounded-lg text-[11px] ${isOut ? 'opacity-40 cursor-not-allowed' : ''}" ${isOut ? 'disabled' : ''}>Sell 1</button>
+              <button data-edit-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Edit</button>
+              <button data-restock-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Restock</button>
+              <button data-del-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Remove</button>
+            </div>
+          </td>
+        `;
+        if (!isOut) row.querySelector('[data-sell-btn]').addEventListener('click', () => quickSellItem(i.item_name));
+        row.querySelector('[data-edit-btn]').addEventListener('click', () => openEditItemModal(i));
+        row.querySelector('[data-restock-btn]').addEventListener('click', () => restockCatalogItem(i.item_name));
+        row.querySelector('[data-del-btn]').addEventListener('click', () => deleteCatalogItem(i.item_name));
+        tbody.appendChild(row);
+      });
+    }
+
+    function openEditItemModal(item) {
+      document.getElementById('edit-item-name').value = item.item_name;
+      document.getElementById('edit-item-price').value = item.unit_price;
+      document.getElementById('edit-item-limit').value = item.reorder_threshold;
+      document.getElementById('edit-item-modal').classList.remove('hidden');
+    }
+
+    function closeEditItemModal() {
+      const m = document.getElementById('edit-item-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    async function saveEditItem() {
+      const name = document.getElementById('edit-item-name').value;
+      const price = parseFloat(document.getElementById('edit-item-price').value);
+      const limit = parseFloat(document.getElementById('edit-item-limit').value);
+      if (!(price >= 0) || !(limit >= 0)) {
+        uiToast('Enter valid price and reorder limit');
+        return;
+      }
+      try {
+        const res = await fetch('/api/inventory/update', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({item_name: name, unit_price: price, reorder_threshold: limit})
+        });
+        const d = await res.json();
+        closeEditItemModal();
+        uiToast(d.message || 'Product updated');
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (e) {
+        uiToast('Could not update product');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeEditItemModal();
+    });
+
+    function filterInventoryCatalog() {
+      const q = document.getElementById('inventory-search').value.toLowerCase();
+      renderInventoryCatalog(inventoryState.filter(i => i.item_name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q)));
+    }
+
+    async function loadKhattaLedger() {
+      const res = await fetch('/api/khatta');
+      khattaState = await res.json();
+      const tbody = document.getElementById('khatta-ledger-tbody');
+      const select = document.getElementById('khatta-cust-select');
+      tbody.innerHTML = '';
+      select.innerHTML = '';
+
+      khattaState.forEach(c => {
+        const dueDays = c.last_transaction_date ? Math.max(0, Math.floor((Date.now() - new Date(c.last_transaction_date).getTime()) / 86400000)) : 0;
+        const ageText = c.balance_due <= 0 ? 'Settled' : (dueDays > 0 ? `${dueDays}d pending` : 'Today');
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="py-3">
+            <div class="font-semibold">${escapeHtml(c.customer_name)}</div>
+            <div class="text-[10px] font-mono" style="color: var(--text-muted);">${escapeHtml(ageText)}</div>
+          </td>
+          <td class="py-3 font-mono" style="color: var(--text-muted);">${escapeHtml(c.phone)}</td>
+          <td class="py-3 font-mono font-bold">₹${c.balance_due.toLocaleString()}</td>
+          <td class="py-3 text-right">
+            <button class="font-semibold hover:underline" style="color: var(--accent);">Select</button>
+          </td>
+        `;
+        row.querySelector('button').addEventListener('click', () => selectCustomerForRemind(c.customer_name));
+        tbody.appendChild(row);
+
+        const opt = document.createElement('option');
+        opt.value = c.customer_name;
+        opt.innerText = `${c.customer_name} (₹${c.balance_due})`;
+        select.appendChild(opt);
+      });
+
+      const dl = document.getElementById('khatta-names');
+      if (dl) { dl.innerHTML = ''; khattaState.forEach(c => { const o = document.createElement('option'); o.value = c.customer_name; dl.appendChild(o); }); }
+      const upiEl = document.getElementById('rem-upi-id');
+      if (upiEl && !upiEl.value) upiEl.value = localStorage.getItem('retailos_store_upi') || '';
+      if (khattaState.length) composeReminder();
+    }
+
+    function onUpiIdChange() {
+      const upi = document.getElementById('rem-upi-id').value.trim();
+      localStorage.setItem('retailos_store_upi', upi);
+      composeReminder();
+    }
+
+    function copyReminderMessage() {
+      const txt = document.getElementById('rem-preview').value;
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => uiToast('Reminder copied to clipboard'));
+      } else {
+        uiToast('Select text and copy');
+      }
+    }
+
+    let passbookState = [];
+    async function loadKhattaHistory(customerName) {
+      const titleEl = document.getElementById('passbook-cust-title');
+      const tbody = document.getElementById('khatta-passbook-tbody');
+      if (!tbody) return;
+      if (titleEl) titleEl.innerText = customerName || 'All Customers';
+      const url = customerName ? `/api/khatta/history?customer_name=${encodeURIComponent(customerName)}` : '/api/khatta/history';
+      const res = await fetch(url);
+      passbookState = await res.json();
+      tbody.innerHTML = '';
+      if (!passbookState.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-3 text-center text-xs" style="color: var(--text-muted);">No transactions recorded yet.</td></tr>`;
+        return;
+      }
+      passbookState.forEach(t => {
+        const isGot = t.txn_type === 'Got';
+        const pill = isGot
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--ok-bg); color: var(--ok-text);">YOU GOT (-)</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--danger-bg); color: var(--danger-text);">YOU GAVE (+)</span>`;
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-2.5 font-mono text-[11px]" style="color: var(--text-muted);">${escapeHtml(String(t.created_at || '').slice(0, 16))}</td>
+            <td class="py-2.5">${pill}</td>
+            <td class="py-2.5 font-mono font-bold">₹${Number(t.amount || 0).toLocaleString('en-IN')}</td>
+            <td class="py-2.5" style="color: var(--text-muted);">${escapeHtml(t.note || '')}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function copyPassbookStatement() {
+      const cust = document.getElementById('passbook-cust-title')?.innerText || 'Customer';
+      const lines = [`Sharma General Store — Khata Statement (${cust})`];
+      passbookState.forEach(t => {
+        lines.push(`${String(t.created_at || '').slice(0, 10)} | ${t.txn_type === 'Got' ? 'Paid' : 'Udhar'} Rs ${t.amount} | ${t.note}`);
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => uiToast('Customer statement copied'));
+      }
+    }
+
+    function selectCustomerForRemind(name) {
+      document.getElementById('khatta-cust-select').value = name;
+      composeReminder();
+    }
+
+    async function composeReminder() {
+      const name = document.getElementById('khatta-cust-select').value;
+      const lang = document.querySelector('input[name="rem-lang"]:checked').value;
+      const upi = (document.getElementById('rem-upi-id')?.value || '').trim();
+      const c = khattaState.find(x => x.customer_name === name);
+      if (!c) return;
+
+      const res = await fetch('/api/khatta/reminder', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          customer_name: c.customer_name,
+          amount: c.balance_due,
+          due_date: c.last_transaction_date,
+          language: lang,
+          upi_id: upi
+        })
+      });
+      const data = await res.json();
+      document.getElementById('rem-preview').value = data.message;
+      document.getElementById('rem-whatsapp-link').href = `https://api.whatsapp.com/send?phone=91${c.phone}&text=${encodeURIComponent(data.message)}`;
+      loadKhattaHistory(c.customer_name);
+    }
+
+    function renderSurveyCharts(data) {
+      const pal = document.documentElement.getAttribute('data-palette') || 'classy';
+      const colors = chartPalettes[pal] || chartPalettes.classy;
+      const styles = getComputedStyle(document.documentElement);
+      const textColor = styles.getPropertyValue('--text-main').trim();
+      const mutedColor = styles.getPropertyValue('--text-muted').trim();
+      const borderColor = styles.getPropertyValue('--border-card').trim();
+      const cardColor = styles.getPropertyValue('--bg-card').trim();
+
+      if (painChart) painChart.destroy();
+      if (barrierChart) barrierChart.destroy();
+
+      painChart = new Chart(document.getElementById('chart-pain-stripe'), {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(data.pain_points),
+          datasets: [{
+            data: Object.values(data.pain_points),
+            backgroundColor: colors,
+            borderWidth: 2,
+            borderColor: cardColor
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'right', labels: { boxWidth: 12, color: textColor, font: { size: 11, family: 'Plus Jakarta Sans', weight: '600' } } }
+          }
+        }
+      });
+
+      barrierChart = new Chart(document.getElementById('chart-barrier-stripe'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(data.barriers),
+          datasets: [{
+            data: Object.values(data.barriers),
+            backgroundColor: colors.slice(0, 4),
+            borderRadius: 6,
+            maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: textColor, font: { size: 10, family: 'Plus Jakarta Sans', weight: '600' } }, grid: { display: false } },
+            y: { beginAtZero: true, suggestedMax: 8, ticks: { stepSize: 1, color: mutedColor, font: { size: 10, family: 'Plus Jakarta Sans' } }, grid: { color: borderColor } }
+          }
+        }
+      });
+    }
+
+    let surveyChartsLoaded = false;
+    async function loadSurveyView() {
+      if (surveyChartsLoaded) return;
+      const res = await fetch('/api/survey');
+      const data = await res.json();
+      surveyChartsLoaded = true;
+      surveyDataCache = data;
+
+      renderSurveyCharts(data);
+
+      const tbody = document.getElementById('survey-records-tbody');
+      tbody.innerHTML = '';
+      data.records.forEach(r => {
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-2.5 px-2 font-semibold">${escapeHtml(r.business_name)}</td>
+            <td class="py-2.5 px-2" style="color: var(--text-muted);">${escapeHtml(r.category)}</td>
+            <td class="py-2.5 px-2 font-mono font-medium">${r.hours_lost_daily} hrs</td>
+            <td class="py-2.5 px-2">${escapeHtml(r.daily_pain_point)}</td>
+            <td class="py-2.5 px-2" style="color: var(--text-muted);">${escapeHtml(r.primary_barrier)}</td>
+            <td class="py-2.5 px-2 text-right font-bold" style="color: var(--ok-text);">${escapeHtml(r.willingness_to_adopt)}</td>
+          </tr>
+        `;
+      });
+    }
+
+    window.onload = () => {
+      const saved = localStorage.getItem('retailos_reel_palette_v2') || 'whitecoral';
+      setPalette(saved);
+      if (localStorage.getItem('retailos_sidebar_collapsed') === '1' || window.innerWidth < 768) {
+        document.getElementById('app-sidebar').classList.add('sidebar-collapsed');
+        document.getElementById('header-sidebar-toggle').classList.remove('hidden');
+      }
+      loadDashboardData();
+      processInvoice();
+    };
+  </script>
+</body>
+</html>
