@@ -8,12 +8,12 @@ respondent_id,business_name,category,location,digitization_level,ai_awareness,cu
 7,Arora Super Market,Departmental Store,"Law Gate Rd, Guru Hargobind Nagar",POS Software,Yes - tried it,ChatGPT for posts,Stock & Billing,3.5,4,High cost,Yes,Simple Form
 8,Patel General Store,General Store,Back side Law Gate,Notebook & Cash,No,Never,Udhar / Credit Book,2.0,3,Language (English),Yes,Hindi Voice
 9,Cafe Coffee Day - LPU,Cafe / Beverages,"Block 15A, LPU, near Bank of India",Excel & UPI,Yes - tried it,Gemini sometimes,Customer Questions,1.5,3,High cost,Yes,Simple Form
-10,Archies Gallery (The Gift Gallery),Gift & Retail Shop,"Shop 215, Ground Floor, Uni Mall, LPU",Notebook & UPI,Heard only,Never,Stock & Billing,2.5,4,Too technical,Yes,Bill Photo
+10,My Basket,Grocery,Law Gate Rd,Notebook & UPI,Heard only,Never,Stock & Billing,2.5,4,Too technical,Yes,Bill Photo
 11,3 Star General & Dairy Store,Dairy & Grocery,"Simar Enclave, Law Gate Rd",Notebook & UPI,No,Never,Udhar / Credit Book,2.0,4,Language (English),Yes,Punjabi Voice
 12,Lovely Bake Studio,Bakery,"Block 41-A, LPU Open Audi Road",Notebook & Cash,No,Never,Stock & Billing,2.0,3,Too technical,Maybe,Bill Photo
 13,Universal Medicos Medicines,Medical Store,"Law Gate Rd, Meheru",Tally / POS,Heard only,Never,Stock & Billing,3.0,4,Privacy / data fear,Maybe,Simple Form
 14,Pranav Medical,Medical Store,Law Gate Rd (Near Royal PG),Basic POS,Heard only,Never,Stock & Billing,2.5,4,Privacy / data fear,Maybe,Simple Form
 15,Lovely Sweets,Sweets & Bakery,"LPU Campus / Uni Mall Area",WhatsApp & UPI,Yes - tried it,ChatGPT for messages,Customer Questions,1.5,3,Too technical,Yes,Simple Form
 16,The G Store,Mobile & Electronics,"Uni Mall, inside LPU",WhatsApp & UPI,Yes - tried it,ChatGPT for replies,Customer Questions,2.0,3,High cost,Yes,Simple Form
-17,IT TECH LPU,Computer Repair & Accessories,"Shop 304, 3rd Floor, Uni Mall, Block 15",Excel & Billing App,Heard only,Never,Customer Questions,2.0,3,High cost,Yes,Simple Form
+17,Kamal Electronics,Electronics,"Maheru Rd, Onkar Nagar",Excel & Billing App,Heard only,Never,Customer Questions,2.0,3,High cost,Yes,Simple Form
 18,Print Cafe,Printing & Stationery,"Level 3, Block 15A, Uni Mall",Excel & UPI,Yes - tried it,ChatGPT occasionally,Customer Questions,1.5,3,High cost,Yes,Simple Form
