@@ -17,3 +17,5 @@ Thumbs.db
 modern_app/static/*.backup.html
 *.bak-*
 *.log
+config.bat
+node_modules

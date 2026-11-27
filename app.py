@@ -14,6 +14,8 @@ from core.database import (
 )
 from core.ai_engine import RetailAIEngine
 
+import utils.transport
+import utils.session
 # Initialize DB and AI Engine
 init_db()
 ai_engine = RetailAIEngine()
