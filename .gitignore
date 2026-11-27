@@ -15,4 +15,5 @@ Thumbs.db
 
 # Design backups & local logs
 modern_app/static/*.backup.html
+*.bak-*
 *.log

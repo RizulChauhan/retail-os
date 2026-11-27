@@ -115,16 +115,16 @@
       --border-row: #E5E7EB;
       --text-main: #111827;
       --text-secondary: #374151;
-      --text-muted: #6B7280;
+      --text-muted: #4B5563;
       --text-on-chrome: #111827;
-      --text-on-chrome-muted: #6B7280;
-      --accent: #FF6B5B;
-      --accent-hover: #EE5646;
+      --text-on-chrome-muted: #4B5563;
+      --accent: #D63F31;
+      --accent-hover: #C23527;
       --accent-ink: #FFFFFF;
       --accent-soft: rgba(255, 107, 91, 0.12);
       --nav-active-bg: #FFF1F0;
       --nav-active-text: #D94334;
-      --nav-active-border: #FF6B5B;
+      --nav-active-border: #D63F31;
       --danger-text: #DC2626;
       --danger-bg: #FEF2F2;
       --ok-text: #059669;
@@ -262,6 +262,19 @@
     #header-sidebar-toggle:hover .icon-sidebar-hover {
       display: block;
     }
+
+    /* UI readability fix: larger text for shopkeepers on phones */
+    .text-\[10px\] { font-size: 12px !important; }
+    .text-\[11px\] { font-size: 13px !important; }
+    .text-xs { font-size: 14px !important; line-height: 1.45 !important; }
+
+    /* Phone layout: collapsed sidebar by default, header can wrap */
+    @media (max-width: 768px) {
+      header.surface-chrome { flex-wrap: wrap; height: auto !important; min-height: 4rem; row-gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+    }
+
+    /* Hindi and Gurmukhi fallback fonts so labels render on any browser or OS */
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Nirmala UI', 'Mangal', system-ui, sans-serif !important; }
   </style>
 </head>
 <body class="flex h-screen overflow-hidden">
@@ -294,22 +307,22 @@
 
         <button onclick="navigate('dashboard')" id="nav-dashboard" class="apple-nav-link active w-full text-left">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          <span>Store Overview</span>
+          <span>Store Overview<span class="block text-[11px] font-normal" style="opacity:.85">स्टोर · ਸਟੋਰ</span></span>
         </button>
 
         <button onclick="navigate('scanner')" id="nav-scanner" class="apple-nav-link w-full text-left">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span>Scan Invoices</span>
+          <span>Scan Invoices<span class="block text-[11px] font-normal" style="opacity:.85">बिल स्कैन · ਬਿੱਲ ਸਕੈਨ</span></span>
         </button>
 
         <button onclick="navigate('inventory')" id="nav-inventory" class="apple-nav-link w-full text-left">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-          <span>Stock Catalog</span>
+          <span>Stock Catalog<span class="block text-[11px] font-normal" style="opacity:.85">सामान · ਸਮਾਨ</span></span>
         </button>
 
         <button onclick="navigate('khatta')" id="nav-khatta" class="apple-nav-link w-full text-left">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-          <span>Customer Debt (Udhar)</span>
+          <span>Customer Debt (Udhar)<span class="block text-[11px] font-normal" style="opacity:.85">उधार खाता · ਉਧਾਰ ਖਾਤਾ</span></span>
         </button>
 
         <div class="px-3 pt-4 pb-1.5 text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-on-chrome-muted);">Project Evidence</div>
@@ -354,7 +367,8 @@
         <div class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: var(--accent);"></div>
         <div class="min-w-0">
           <h2 id="page-title" class="text-sm font-bold tracking-tight truncate" style="color: var(--text-on-chrome);">Store Overview</h2>
-          <p class="text-[11px] truncate" style="color: var(--text-on-chrome-muted);">Sharma General Store &bull; Phagwara Campus Road</p>
+          <p class="text-[11px] truncate" style="color: var(--text-on-chrome-muted);">Sharma General Store &bull; LPU Campus (demo shop)</p>
+          <p class="text-[11px] truncate font-semibold" style="color: var(--ok-text);" title="The AI model and all data run on this computer. Nothing is sent to the cloud.">Private: AI and data stay on this device</p>
         </div>
       </div>
 
@@ -481,10 +495,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="apple-glass p-6">
             <div class="flex items-center justify-between pb-3 mb-4" style="border-bottom: 1px solid var(--border-card);">
-              <span class="text-xs font-bold">Sample Supplier Receipt (Phagwara Market)</span>
+              <span class="text-xs font-bold">Sample Supplier Receipt (demo data)</span>
               <span class="text-[11px] font-mono" style="color: var(--text-muted);">Invoice S-1042</span>
             </div>
-            <textarea id="scanner-raw-text" rows="8" class="w-full rounded-xl p-3 text-xs font-mono mb-4 focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);">SHARMA GENERAL & KIRANA STORE (Phagwara)
+            <textarea id="scanner-raw-text" rows="8" class="w-full rounded-xl p-3 text-xs font-mono mb-4 focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);">SHARMA GENERAL & KIRANA STORE (LPU Campus)
 Date: 21-Nov-2026 | Bill No: S-1042
 
 1. Amul Butter 500g        4 packs x 275 = 1,100
@@ -494,7 +508,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
 5. Parle-G Gold 250g       12 packs x 30 = 360</textarea>
 
             <button onclick="processInvoice()" id="btn-process-invoice" class="btn-cta w-full py-2.5 rounded-xl text-xs shadow-sm">
-              Extract Items with AI
+              Extract and Check Items
             </button>
           </div>
 
@@ -547,6 +561,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
             </div>
           </div>
 
+          <div id="reorder-panel" class="mt-4"></div>
           <div class="overflow-x-auto mt-4">
             <table class="w-full text-left text-xs">
               <thead>
@@ -615,6 +630,22 @@ Date: 21-Nov-2026 | Bill No: S-1042
               </a>
             </div>
           </div>
+        </div>
+
+        <div class="apple-glass p-6">
+          <h3 class="text-sm font-bold mb-1">Record Payment or Add Udhar</h3>
+          <p class="text-xs mb-4" style="color: var(--text-muted);">Pick an existing customer or type a new name. Phone is optional.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <input id="khatta-pay-name" list="khatta-names" placeholder="Customer name" class="rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            <datalist id="khatta-names"></datalist>
+            <input id="khatta-pay-phone" placeholder="Phone (new customer)" class="rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            <input id="khatta-pay-amt" type="number" min="1" placeholder="Amount in Rs" class="rounded-lg p-2.5" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+            <div class="flex gap-2">
+              <button onclick="khattaTxn('payment')" class="btn-cta flex-1 py-2.5 rounded-lg">Record Payment</button>
+              <button onclick="khattaTxn('udhar')" class="btn-secondary flex-1 py-2.5 rounded-lg">Add Udhar</button>
+            </div>
+          </div>
+          <p id="khatta-pay-msg" class="text-xs mt-3 font-semibold" style="color: var(--text-main);"></p>
         </div>
       </div>
 
@@ -708,6 +739,36 @@ Date: 21-Nov-2026 | Bill No: S-1042
   <button onclick="toggleCopilot()" id="copilot-fab" class="btn-cta fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-105">
     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
   </button>
+
+  <!-- EDIT PRODUCT PRICE & REORDER LIMIT MODAL -->
+  <div id="edit-item-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div class="apple-glass w-full max-w-md p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3" style="border-bottom: 1px solid var(--border-card);">
+        <h3 class="text-sm font-bold">Edit Product Price &amp; Reorder Limit</h3>
+        <button onclick="closeEditItemModal()" class="text-xs font-mono opacity-70 hover:opacity-100" aria-label="Close edit modal">ESC</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block mb-1 font-semibold" style="color: var(--text-muted);">Product Name</label>
+          <input type="text" id="edit-item-name" readonly class="w-full rounded-lg px-3 py-2 font-semibold opacity-80" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block mb-1 font-semibold" style="color: var(--text-muted);">Selling Price (₹)</label>
+            <input type="number" step="any" min="0" id="edit-item-price" class="w-full rounded-lg px-3 py-2 font-mono" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" style="color: var(--text-muted);">Reorder Alert At</label>
+            <input type="number" step="any" min="0" id="edit-item-limit" class="w-full rounded-lg px-3 py-2 font-mono" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end space-x-2 pt-3" style="border-top: 1px solid var(--border-card);">
+        <button onclick="closeEditItemModal()" class="btn-secondary px-3.5 py-2 rounded-lg text-xs">Cancel</button>
+        <button onclick="saveEditItem()" class="btn-cta px-4 py-2 rounded-lg text-xs">Save Changes</button>
+      </div>
+    </div>
+  </div>
 
   <!-- JavaScript Logic -->
   <script>
@@ -831,6 +892,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
           body: JSON.stringify({query: q})
         });
         const data = await res.json();
+        if (data.action && data.action.type === 'navigate') { setTimeout(() => navigate(data.action.view), 500); }
         const el = document.getElementById(loadId);
         if (el) el.remove();
 
@@ -838,7 +900,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
           <div class="flex items-start space-x-2">
             <div class="w-6 h-6 rounded-full btn-cta flex items-center justify-center text-[10px] shrink-0">AI</div>
             <div class="p-3 rounded-xl rounded-tl-sm leading-relaxed" style="background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border-card);">
-              ${escapeHtml(cleanOutput(data.answer))}
+              ${escapeHtml(cleanOutput(data.answer))}${renderActionButtons(data)}
             </div>
           </div>
         `;
@@ -847,6 +909,49 @@ Date: 21-Nov-2026 | Bill No: S-1042
         const el = document.getElementById(loadId);
         if (el) el.remove();
         container.innerHTML += `<div class="text-[11px]" style="color: var(--danger-text);">Connection error.</div>`;
+      }
+    }
+
+    function renderActionButtons(data) {
+      const a = data && data.action;
+      if (!a || !a.confirm) return '';
+      window.__acts = window.__acts || {};
+      const id = 'act' + Date.now();
+      window.__acts[id] = a;
+      return `<div class="mt-2 flex gap-2" id="${id}">
+        <button onclick="runChatAction('${id}')" class="btn-cta px-3 py-1 rounded-lg text-xs font-semibold">Confirm</button>
+        <button onclick="cancelChatAction('${id}')" class="px-3 py-1 rounded-lg text-xs font-semibold" style="border:1px solid var(--border-card); color: var(--text-main);">Cancel</button>
+      </div>`;
+    }
+
+    function cancelChatAction(id) {
+      const box = document.getElementById(id);
+      if (box) box.innerHTML = '<span class="text-xs" style="color: var(--text-muted);">Cancelled.</span>';
+    }
+
+    async function runChatAction(id) {
+      const a = (window.__acts || {})[id];
+      const box = document.getElementById(id);
+      if (!a || !box) return;
+      const routes = {
+        sell: ['/api/inventory/sell', {item_name: a.item_name, quantity: a.quantity}],
+        restock: ['/api/inventory/restock', {item_name: a.item_name, quantity: a.quantity}],
+        payment: ['/api/khatta/payment', {customer_name: a.customer_name, amount_paid: a.amount}],
+        udhar: ['/api/khatta/add', {customer_name: a.customer_name, phone: '', amount: a.amount}]
+      };
+      const r = routes[a.type];
+      if (!r) return;
+      box.innerHTML = '<span class="text-xs" style="color: var(--text-muted);">Working...</span>';
+      try {
+        const res = await fetch(r[0], {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(r[1])});
+        const d = await res.json();
+        box.innerHTML = '<span class="text-xs font-semibold" style="color: var(--ok-text, var(--text-main));">Done: ' + escapeHtml(d.message || 'saved') + '</span>';
+        delete window.__acts[id];
+        if (typeof loadDashboardData === 'function') loadDashboardData();
+        if (typeof loadInventoryCatalog === 'function') loadInventoryCatalog();
+        if (typeof loadKhattaLedger === 'function') loadKhattaLedger();
+      } catch (e) {
+        box.innerHTML = '<span class="text-xs" style="color: var(--danger-text);">Could not save. Try again.</span>';
       }
     }
 
@@ -891,7 +996,87 @@ Date: 21-Nov-2026 | Bill No: S-1042
       }
     }
 
+    function uiToast(msg) {
+      let t = document.getElementById('ui-toast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'ui-toast';
+        t.setAttribute('role', 'status');
+        t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;background:#1F2937;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:90vw;';
+        document.body.appendChild(t);
+      }
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function suggestedQty(i) {
+      return Math.max(Math.ceil(i.reorder_threshold * 2 - i.current_stock), 1);
+    }
+
+    function renderReorderPanel(items) {
+      const el = document.getElementById('reorder-panel');
+      if (!el) return;
+      const low = (items || []).filter(i => i.current_stock <= i.reorder_threshold);
+      if (!low.length) {
+        el.innerHTML = '<div class="p-3 rounded-lg text-xs font-semibold" style="background: var(--ok-bg); color: var(--ok-text);">All items are above their reorder level. Nothing to order.</div>';
+        return;
+      }
+      el.innerHTML = '<div class="p-3 rounded-lg text-xs" style="background: var(--danger-bg); color: var(--danger-text);"><p class="font-bold mb-2">Suggested reorder (' + low.length + ' item' + (low.length > 1 ? 's' : '') + ' low). Quantity brings stock to twice the alert level.</p><div class="flex flex-wrap gap-2" id="reorder-chips"></div></div>';
+      const chips = el.querySelector('#reorder-chips');
+      low.forEach(i => {
+        const q = suggestedQty(i);
+        const btn = document.createElement('button');
+        btn.className = 'btn-secondary px-2.5 py-1 rounded-lg text-[11px]';
+        btn.textContent = i.item_name + ': order ' + q + ' ' + i.unit + '  (+ add)';
+        btn.addEventListener('click', () => restockCatalogItem(i.item_name, q));
+        chips.appendChild(btn);
+      });
+    }
+
+    async function restockCatalogItem(itemName, qty) {
+      if (qty === undefined) {
+        const v = prompt('How many to add to ' + itemName + '?', '10');
+        if (v === null) return;
+        qty = parseFloat(v);
+      }
+      if (!(qty > 0)) { uiToast('Enter a number greater than 0'); return; }
+      try {
+        const res = await fetch('/api/inventory/restock', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({item_name: itemName, quantity: qty})});
+        const d = await res.json();
+        uiToast(d.message || 'Stock updated');
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (e) { uiToast('Could not update stock'); }
+    }
+
+    async function khattaTxn(kind) {
+      const name = document.getElementById('khatta-pay-name').value.trim();
+      const phone = document.getElementById('khatta-pay-phone').value.trim();
+      const amt = parseFloat(document.getElementById('khatta-pay-amt').value);
+      const msg = document.getElementById('khatta-pay-msg');
+      const existing = (khattaState || []).find(c => c.customer_name.toLowerCase() === name.toLowerCase());
+      if (!name) { msg.textContent = 'Type a customer name.'; return; }
+      if (!(amt > 0)) { msg.textContent = 'Enter an amount greater than 0.'; return; }
+      if (kind === 'payment') {
+        if (!existing) { msg.textContent = 'No such customer. Use Add Udhar to create one.'; return; }
+        if (amt > existing.balance_due) { msg.textContent = 'Payment is more than the Rs ' + existing.balance_due + ' due.'; return; }
+      }
+      const url = kind === 'payment' ? '/api/khatta/payment' : '/api/khatta/add';
+      const body = kind === 'payment' ? {customer_name: existing.customer_name, amount_paid: amt} : {customer_name: existing ? existing.customer_name : name, phone: phone, amount: amt};
+      try {
+        const res = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+        const d = await res.json();
+        msg.textContent = d.message || 'Saved';
+        document.getElementById('khatta-pay-amt').value = '';
+        await loadKhattaLedger();
+        if (typeof loadDashboardData === 'function') loadDashboardData();
+      } catch (e) { msg.textContent = 'Could not save. Try again.'; }
+    }
+
     async function deleteCatalogItem(itemName) {
+      if (!confirm('Remove ' + itemName + ' from the catalog?')) return;
       try {
         await fetch('/api/inventory/delete', {
           method: 'POST',
@@ -1013,7 +1198,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
         body: JSON.stringify({raw_text: text})
       });
       const data = await res.json();
-      btn.innerText = 'Extract Items with AI';
+      btn.innerText = 'Extract and Check Items';
 
       if (data.status === 'uncertain' || !data.items.length) {
         scannedItemsState = [];
@@ -1026,10 +1211,23 @@ Date: 21-Nov-2026 | Bill No: S-1042
         return;
       }
 
-      errBanner.classList.add('hidden');
-      badge.innerText = 'Ready to Add';
-      badge.style.background = 'var(--ok-bg)';
-      badge.style.color = 'var(--ok-text)';
+      const flagged = data.items.filter(i => i.needs_review);
+      const unread = data.unreadable_lines || [];
+      if (flagged.length || unread.length) {
+        const msgs = [];
+        flagged.forEach(i => msgs.push(i.item_name + ': ' + i.review_reason));
+        unread.forEach(l => msgs.push('could not read "' + l + '"'));
+        errBanner.innerText = 'Please check before adding (' + Math.round((data.confidence || 0) * 100) + '% of lines passed the checks): ' + msgs.join(' | ');
+        errBanner.classList.remove('hidden');
+        badge.innerText = 'Please check ' + (flagged.length + unread.length) + ' line(s)';
+        badge.style.background = 'var(--danger-bg)';
+        badge.style.color = 'var(--danger-text)';
+      } else {
+        errBanner.classList.add('hidden');
+        badge.innerText = 'All lines checked - ready to add';
+        badge.style.background = 'var(--ok-bg)';
+        badge.style.color = 'var(--ok-text)';
+      }
       scannedItemsState = data.items;
       renderScannedItemsTable();
     }
@@ -1058,6 +1256,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
     function renderInventoryCatalog(items) {
       const tbody = document.getElementById('inventory-full-tbody');
       tbody.innerHTML = '';
+      renderReorderPanel(inventoryState);
       items.forEach(i => {
         const isOut = i.current_stock <= 0;
         const isLow = i.current_stock > 0 && i.current_stock <= i.reorder_threshold;
@@ -1078,15 +1277,59 @@ Date: 21-Nov-2026 | Bill No: S-1042
           <td class="py-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center space-x-1.5">
               <button data-sell-btn class="btn-cta px-2.5 py-1 rounded-lg text-[11px] ${isOut ? 'opacity-40 cursor-not-allowed' : ''}" ${isOut ? 'disabled' : ''}>Sell 1</button>
+              <button data-edit-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Edit</button>
+              <button data-restock-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Restock</button>
               <button data-del-btn class="btn-secondary px-2.5 py-1 rounded-lg text-[11px]">Remove</button>
             </div>
           </td>
         `;
         if (!isOut) row.querySelector('[data-sell-btn]').addEventListener('click', () => quickSellItem(i.item_name));
+        row.querySelector('[data-edit-btn]').addEventListener('click', () => openEditItemModal(i));
+        row.querySelector('[data-restock-btn]').addEventListener('click', () => restockCatalogItem(i.item_name));
         row.querySelector('[data-del-btn]').addEventListener('click', () => deleteCatalogItem(i.item_name));
         tbody.appendChild(row);
       });
     }
+
+    function openEditItemModal(item) {
+      document.getElementById('edit-item-name').value = item.item_name;
+      document.getElementById('edit-item-price').value = item.unit_price;
+      document.getElementById('edit-item-limit').value = item.reorder_threshold;
+      document.getElementById('edit-item-modal').classList.remove('hidden');
+    }
+
+    function closeEditItemModal() {
+      const m = document.getElementById('edit-item-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    async function saveEditItem() {
+      const name = document.getElementById('edit-item-name').value;
+      const price = parseFloat(document.getElementById('edit-item-price').value);
+      const limit = parseFloat(document.getElementById('edit-item-limit').value);
+      if (!(price >= 0) || !(limit >= 0)) {
+        uiToast('Enter valid price and reorder limit');
+        return;
+      }
+      try {
+        const res = await fetch('/api/inventory/update', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({item_name: name, unit_price: price, reorder_threshold: limit})
+        });
+        const d = await res.json();
+        closeEditItemModal();
+        uiToast(d.message || 'Product updated');
+        await loadDashboardData();
+        await loadInventoryCatalog();
+      } catch (e) {
+        uiToast('Could not update product');
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeEditItemModal();
+    });
 
     function filterInventoryCatalog() {
       const q = document.getElementById('inventory-search').value.toLowerCase();
@@ -1120,6 +1363,8 @@ Date: 21-Nov-2026 | Bill No: S-1042
         select.appendChild(opt);
       });
 
+      const dl = document.getElementById('khatta-names');
+      if (dl) { dl.innerHTML = ''; khattaState.forEach(c => { const o = document.createElement('option'); o.value = c.customer_name; dl.appendChild(o); }); }
       if (khattaState.length) composeReminder();
     }
 
@@ -1233,7 +1478,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
     window.onload = () => {
       const saved = localStorage.getItem('retailos_reel_palette_v2') || 'whitecoral';
       setPalette(saved);
-      if (localStorage.getItem('retailos_sidebar_collapsed') === '1') {
+      if (localStorage.getItem('retailos_sidebar_collapsed') === '1' || window.innerWidth < 768) {
         document.getElementById('app-sidebar').classList.add('sidebar-collapsed');
         document.getElementById('header-sidebar-toggle').classList.remove('hidden');
       }
