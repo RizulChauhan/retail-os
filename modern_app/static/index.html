@@ -621,13 +621,23 @@ Date: 21-Nov-2026 | Bill No: S-1042
               </div>
 
               <div>
+                <label class="block mb-1 font-medium" style="color: var(--text-muted);">Store UPI ID (Optional, added to reminder):</label>
+                <input id="rem-upi-id" type="text" oninput="onUpiIdChange()" placeholder="e.g., sharmastore@okaxis" class="w-full rounded-lg p-2.5 text-xs font-mono focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);" />
+              </div>
+
+              <div>
                 <label class="block mb-1 font-medium" style="color: var(--text-muted);">Message Preview:</label>
                 <textarea id="rem-preview" rows="4" class="w-full rounded-lg p-3 text-xs focus:outline-none" style="background: var(--bg-sub); color: var(--text-main); border: 1px solid var(--border-card);"></textarea>
               </div>
 
-              <a id="rem-whatsapp-link" href="#" target="_blank" class="btn-cta block w-full py-2.5 text-center rounded-lg shadow-sm">
-                Send via WhatsApp Web
-              </a>
+              <div class="flex gap-2">
+                <a id="rem-whatsapp-link" href="#" target="_blank" class="btn-cta flex-1 py-2.5 text-center rounded-lg shadow-sm">
+                  Send via WhatsApp Web
+                </a>
+                <button type="button" onclick="copyReminderMessage()" class="btn-secondary px-4 py-2.5 rounded-lg">
+                  Copy Message
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -646,6 +656,32 @@ Date: 21-Nov-2026 | Bill No: S-1042
             </div>
           </div>
           <p id="khatta-pay-msg" class="text-xs mt-3 font-semibold" style="color: var(--text-main);"></p>
+        </div>
+
+        <!-- Customer Passbook History (You Gave / You Got) -->
+        <div class="apple-glass p-6">
+          <div class="flex items-center justify-between gap-3 mb-3">
+            <div>
+              <h3 class="text-sm font-bold">Customer Passbook History (<span id="passbook-cust-title">All Customers</span>)</h3>
+              <p class="text-xs mt-0.5" style="color: var(--text-muted);">Every credit given and payment received, saved automatically in SQLite.</p>
+            </div>
+            <button type="button" onclick="copyPassbookStatement()" class="btn-secondary px-3 py-1.5 rounded-lg text-xs shrink-0">
+              Copy Statement
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr style="color: var(--text-muted); border-bottom: 2px solid var(--border-card);">
+                  <th class="pb-2 font-semibold">Date</th>
+                  <th class="pb-2 font-semibold">Type</th>
+                  <th class="pb-2 font-semibold">Amount</th>
+                  <th class="pb-2 font-semibold">Details</th>
+                </tr>
+              </thead>
+              <tbody id="khatta-passbook-tbody" class="row-divider"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1345,9 +1381,14 @@ Date: 21-Nov-2026 | Bill No: S-1042
       select.innerHTML = '';
 
       khattaState.forEach(c => {
+        const dueDays = c.last_transaction_date ? Math.max(0, Math.floor((Date.now() - new Date(c.last_transaction_date).getTime()) / 86400000)) : 0;
+        const ageText = c.balance_due <= 0 ? 'Settled' : (dueDays > 0 ? `${dueDays}d pending` : 'Today');
         const row = document.createElement('tr');
         row.innerHTML = `
-          <td class="py-3 font-semibold">${escapeHtml(c.customer_name)}</td>
+          <td class="py-3">
+            <div class="font-semibold">${escapeHtml(c.customer_name)}</div>
+            <div class="text-[10px] font-mono" style="color: var(--text-muted);">${escapeHtml(ageText)}</div>
+          </td>
           <td class="py-3 font-mono" style="color: var(--text-muted);">${escapeHtml(c.phone)}</td>
           <td class="py-3 font-mono font-bold">₹${c.balance_due.toLocaleString()}</td>
           <td class="py-3 text-right">
@@ -1365,7 +1406,67 @@ Date: 21-Nov-2026 | Bill No: S-1042
 
       const dl = document.getElementById('khatta-names');
       if (dl) { dl.innerHTML = ''; khattaState.forEach(c => { const o = document.createElement('option'); o.value = c.customer_name; dl.appendChild(o); }); }
+      const upiEl = document.getElementById('rem-upi-id');
+      if (upiEl && !upiEl.value) upiEl.value = localStorage.getItem('retailos_store_upi') || '';
       if (khattaState.length) composeReminder();
+    }
+
+    function onUpiIdChange() {
+      const upi = document.getElementById('rem-upi-id').value.trim();
+      localStorage.setItem('retailos_store_upi', upi);
+      composeReminder();
+    }
+
+    function copyReminderMessage() {
+      const txt = document.getElementById('rem-preview').value;
+      if (!txt) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => uiToast('Reminder copied to clipboard'));
+      } else {
+        uiToast('Select text and copy');
+      }
+    }
+
+    let passbookState = [];
+    async function loadKhattaHistory(customerName) {
+      const titleEl = document.getElementById('passbook-cust-title');
+      const tbody = document.getElementById('khatta-passbook-tbody');
+      if (!tbody) return;
+      if (titleEl) titleEl.innerText = customerName || 'All Customers';
+      const url = customerName ? `/api/khatta/history?customer_name=${encodeURIComponent(customerName)}` : '/api/khatta/history';
+      const res = await fetch(url);
+      passbookState = await res.json();
+      tbody.innerHTML = '';
+      if (!passbookState.length) {
+        tbody.innerHTML = `<tr><td colspan="4" class="py-3 text-center text-xs" style="color: var(--text-muted);">No transactions recorded yet.</td></tr>`;
+        return;
+      }
+      passbookState.forEach(t => {
+        const isGot = t.txn_type === 'Got';
+        const pill = isGot
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--ok-bg); color: var(--ok-text);">YOU GOT (-)</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--danger-bg); color: var(--danger-text);">YOU GAVE (+)</span>`;
+        tbody.innerHTML += `
+          <tr>
+            <td class="py-2.5 font-mono text-[11px]" style="color: var(--text-muted);">${escapeHtml(String(t.created_at || '').slice(0, 16))}</td>
+            <td class="py-2.5">${pill}</td>
+            <td class="py-2.5 font-mono font-bold">₹${Number(t.amount || 0).toLocaleString('en-IN')}</td>
+            <td class="py-2.5" style="color: var(--text-muted);">${escapeHtml(t.note || '')}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function copyPassbookStatement() {
+      const cust = document.getElementById('passbook-cust-title')?.innerText || 'Customer';
+      const lines = [`Sharma General Store — Khata Statement (${cust})`];
+      passbookState.forEach(t => {
+        lines.push(`${String(t.created_at || '').slice(0, 10)} | ${t.txn_type === 'Got' ? 'Paid' : 'Udhar'} Rs ${t.amount} | ${t.note}`);
+      });
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => uiToast('Customer statement copied'));
+      }
     }
 
     function selectCustomerForRemind(name) {
@@ -1376,6 +1477,7 @@ Date: 21-Nov-2026 | Bill No: S-1042
     async function composeReminder() {
       const name = document.getElementById('khatta-cust-select').value;
       const lang = document.querySelector('input[name="rem-lang"]:checked').value;
+      const upi = (document.getElementById('rem-upi-id')?.value || '').trim();
       const c = khattaState.find(x => x.customer_name === name);
       if (!c) return;
 
@@ -1386,12 +1488,14 @@ Date: 21-Nov-2026 | Bill No: S-1042
           customer_name: c.customer_name,
           amount: c.balance_due,
           due_date: c.last_transaction_date,
-          language: lang
+          language: lang,
+          upi_id: upi
         })
       });
       const data = await res.json();
       document.getElementById('rem-preview').value = data.message;
       document.getElementById('rem-whatsapp-link').href = `https://api.whatsapp.com/send?phone=91${c.phone}&text=${encodeURIComponent(data.message)}`;
+      loadKhattaHistory(c.customer_name);
     }
 
     function renderSurveyCharts(data) {

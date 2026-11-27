@@ -16,7 +16,8 @@ sys.path.append(PARENT_DIR)
 from core.database import (
     init_db, get_all_inventory, get_all_khatta, 
     get_all_evaluations, add_evaluation, update_inventory_stock, add_or_update_item,
-    update_item_details, delete_inventory_item, record_khatta_payment, add_khatta_entry
+    update_item_details, delete_inventory_item, record_khatta_payment, add_khatta_entry,
+    get_khatta_transactions
 )
 
 init_db()
@@ -54,6 +55,7 @@ class ReminderRequest(BaseModel):
     amount: float
     due_date: str
     language: str
+    upi_id: str = ""
 
 class EvalRequest(BaseModel):
     name: str
@@ -143,6 +145,10 @@ async def remove_item(req: SellRequest):
 @app.get("/api/khatta")
 async def fetch_khatta():
     return get_all_khatta()
+
+@app.get("/api/khatta/history")
+async def fetch_khatta_history(customer_name: Optional[str] = None):
+    return get_khatta_transactions(customer_name)
 
 @app.post("/api/khatta/payment")
 async def pay_khatta(req: KhattaPaymentRequest):
@@ -437,12 +443,19 @@ async def commit_scanned_items(items: List[dict]):
 
 @app.post("/api/khatta/reminder")
 async def generate_reminder(req: ReminderRequest):
+    upi_clean = (req.upi_id or "").strip()
     if req.language == "Hindi":
         msg = f"नमस्ते {req.customer_name} जी, शर्मा जनरल स्टोर पर आपका ₹{req.amount:,.2f} का बकाया है। कृपया सुविधा अनुसार UPI या नकद भुगतान कर दें। धन्यवाद!"
+        if upi_clean:
+            msg += f" UPI ID: {upi_clean}"
     elif req.language == "Punjabi":
         msg = f"ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ {req.customer_name} ਜੀ, ਸ਼ਰਮਾ ਜਨਰਲ ਸਟੋਰ 'ਤੇ ਤੁਹਾਡਾ ₹{req.amount:,.2f} ਦਾ ਖਾਤਾ ਬਕਾਇਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਜਲਦੀ UPI ਜਾਂ ਨਕਦ ਭੁਗਤਾਨ ਕਰ ਦਿਓ ਜੀ। ਧੰਨਵਾਦ!"
+        if upi_clean:
+            msg += f" UPI ID: {upi_clean}"
     else:
         msg = f"Hello {req.customer_name} ji, polite reminder regarding your pending store balance of ₹{req.amount:,.2f} (since {req.due_date}). Please pay via GPay/PhonePe or at the store. Thank you! - Sharma General Store"
+        if upi_clean:
+            msg += f" (UPI ID: {upi_clean})"
 
     return {"message": msg}
 

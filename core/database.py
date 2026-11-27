@@ -40,6 +40,18 @@ def init_db():
     )
     ''')
 
+    # 2b. Khatta Passbook Transactions Table (You Gave / You Got)
+    cursor.execute('''
+    CREATE TABLE IF NOT EXISTS khatta_transactions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        customer_name TEXT NOT NULL,
+        txn_type TEXT NOT NULL,
+        amount REAL NOT NULL,
+        note TEXT DEFAULT '',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    ''')
+
     # 3. Invoices / Transactions Table
     cursor.execute('''
     CREATE TABLE IF NOT EXISTS transactions (
@@ -102,6 +114,16 @@ def init_db():
         INSERT INTO khatta (customer_name, phone, balance_due, last_transaction_date, status)
         VALUES (?, ?, ?, ?, ?)
         ''', sample_khatta)
+
+    cursor.execute("SELECT COUNT(*) FROM khatta_transactions")
+    if cursor.fetchone()[0] == 0:
+        cursor.execute("SELECT customer_name, balance_due, last_transaction_date FROM khatta")
+        for r in cursor.fetchall():
+            if float(r["balance_due"]) > 0:
+                cursor.execute('''
+                INSERT INTO khatta_transactions (customer_name, txn_type, amount, note, created_at)
+                VALUES (?, 'Gave', ?, 'Opening store credit balance', ?)
+                ''', (r["customer_name"], float(r["balance_due"]), r["last_transaction_date"] or date.today().isoformat()))
 
     conn.commit()
     conn.close()
@@ -199,6 +221,10 @@ def record_khatta_payment(customer_name, amount_paid):
         SET balance_due = ?, status = ?, last_transaction_date = ?
         WHERE customer_name = ?
         ''', (new_bal, new_status, date.today().isoformat(), customer_name))
+        cursor.execute('''
+        INSERT INTO khatta_transactions (customer_name, txn_type, amount, note)
+        VALUES (?, 'Got', ?, 'Payment received')
+        ''', (customer_name, float(amount_paid)))
         conn.commit()
     conn.close()
 
@@ -219,8 +245,26 @@ def add_khatta_entry(customer_name, phone, amount):
         INSERT INTO khatta (customer_name, phone, balance_due, last_transaction_date, status)
         VALUES (?, ?, ?, ?, 'Pending')
         ''', (customer_name, phone, float(amount), date.today().isoformat()))
+    cursor.execute('''
+    INSERT INTO khatta_transactions (customer_name, txn_type, amount, note)
+    VALUES (?, 'Gave', ?, 'Credit udhar added')
+    ''', (customer_name, float(amount)))
     conn.commit()
     conn.close()
+
+def get_khatta_transactions(customer_name=None):
+    conn = get_connection()
+    cursor = conn.cursor()
+    if customer_name:
+        cursor.execute(
+            "SELECT * FROM khatta_transactions WHERE customer_name = ? ORDER BY id DESC LIMIT 25",
+            (customer_name,),
+        )
+    else:
+        cursor.execute("SELECT * FROM khatta_transactions ORDER BY id DESC LIMIT 50")
+    rows = cursor.fetchall()
+    conn.close()
+    return [dict(row) for row in rows]
 
 if __name__ == "__main__":
     init_db()
